@@ -1,559 +1,609 @@
----
-import Layout from '~/layouts/PageLayout.astro';
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>China Electric Sourcing Guide | On-the-Ground Sourcing & QC</title>
+    <meta
+      name="description"
+      content="Independent sourcing and quality control support for electrical products from China's Yueqing electrical manufacturing cluster."
+    />
+    <meta name="theme-color" content="#0F294A" />
+    <!-- Tailwind CSS CDN: no build step required -->
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#F8F7F4',
+              ink: '#1E293B',
+              navy: '#0F294A',
+              copper: '#B45309',
+              muted: '#64748B',
+            },
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #f8f7f4;
+        color: #1e293b;
+      }
+      .grid-texture {
+        background-image:
+          linear-gradient(rgba(15, 41, 74, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(15, 41, 74, 0.045) 1px, transparent 1px);
+        background-size: 34px 34px;
+      }
+      .hero-shape {
+        background:
+          radial-gradient(circle at 75% 25%, rgba(180, 83, 9, 0.2), transparent 30%),
+          linear-gradient(135deg, #102b4d 0%, #071a30 100%);
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+      }
+      .focus-ring:focus {
+        outline: 3px solid rgba(180, 83, 9, 0.35);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Replace the sample brand/contact details in this file before publishing. -->
 
-import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Features from '~/components/widgets/Features.astro';
-import QuickStart from '~/components/widgets/QuickStart.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Timeline from '~/components/widgets/Timeline.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import Content from '~/components/widgets/Content.astro';
-import BlogHighlightedPosts from '~/components/widgets/BlogHighlightedPosts.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
-import SocialProof from '~/components/widgets/SocialProof.astro';
-import StructuredData from '~/components/common/StructuredData.astro';
-import { SITE, METADATA, I18N } from 'astrowind:config';
-import favIconSvg from '~/assets/favicons/favicon.svg';
-
-const metadata = {
-  title: 'AstroWind — Free template for creating websites with Astro + Tailwind CSS',
-  ignoreTitleTemplate: true,
-};
-
-// Structured data for the site and its publisher, built only from
-// `src/config.yaml` (`site.name`, `site.site`, `metadata.twitter.handle`), so
-// it is correct for any site made with the template. Blog posts add
-// BlogPosting on their own; the FAQs widget adds FAQPage.
-const organizationId = `${SITE?.site}/#organization`;
-const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE?.site}/#website`,
-    name: SITE?.name,
-    url: SITE?.site,
-    inLanguage: I18N?.language,
-    publisher: { '@id': organizationId },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': organizationId,
-    name: SITE?.name,
-    url: SITE?.site,
-    logo: new URL(favIconSvg.src, SITE?.site).toString(),
-    ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
-  },
-];
----
-
-<Layout metadata={metadata}>
-  <StructuredData slot="head" schema={structuredData} />
-  <!-- Hero Widget ******************* -->
-
-  <Hero
-    tagline="Free & open source"
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Get template',
-        href: 'https://github.com/arthelokyo/astrowind',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-      { text: 'Learn more', href: '#features' },
-    ]}
-    image={{ src: '~/assets/images/hero-image.png', alt: 'AstroWind Hero Image' }}
-  >
-    <Fragment slot="title">
-      Free template for <span class="hidden xl:inline">creating websites with</span>
-      <span class="text-accent dark:text-white"> Astro v7</span> + Tailwind CSS
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      <span class="hidden sm:inline">
-        <span class="font-semibold">AstroWind</span> is a free, customizable and production-ready template for Astro v7 +
-        Tailwind CSS v4.</span
-      >
-      <span class="block mb-1 sm:hidden font-bold text-blue-600">AstroWind: Production-ready.</span>
-      Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages & Blogs.
-    </Fragment>
-  </Hero>
-
-  <!-- SocialProof Widget ************ -->
-
-  <SocialProof
-    id="proof"
-    classes={{ container: '!pb-14 md:!pb-20' }}
-    items={[
-      {
-        value: '#1',
-        label: 'most starred Astro theme',
-        icon: 'tabler:star-filled',
-        color: 'text-amber-400',
-        href: 'https://github.com/arthelokyo/astrowind',
-      },
-      { value: '100', label: 'Lighthouse score', icon: 'tabler:gauge', color: 'text-emerald-500' },
-      { value: 'MIT', label: 'licensed, free to use', icon: 'tabler:license', color: 'text-sky-500' },
-    ]}
-  />
-
-  <!-- QuickStart Widget ************* -->
-
-  <QuickStart
-    id="quick-start"
-    classes={{ icon: 'bg-green-600 dark:bg-green-700' }}
-    tagline="TL;DR"
-    title="One command. That is the whole setup."
-    subtitle="For the people who scroll past the features and ask “how do I run it?”. This is how."
-    commands={['npm create astro@latest -- --template arthelokyo/astrowind']}
-    items={[
-      {
-        title: 'Two minutes, one terminal',
-        description:
-          'Answer the prompts, run <code>npm run dev</code>, open localhost:4321. The demo site is now yours to edit. The only requirement is a current Node.js.',
-        icon: 'tabler:terminal-2',
-      },
-      {
-        title: 'AI-ready out of the box',
-        description:
-          'An <code>AGENTS.md</code> and step-by-step skills tell Claude Code, Cursor or any coding assistant how this template works. Ask it for a page; it knows where things go.',
-        icon: 'tabler:sparkles',
-      },
-      {
-        title: 'Free, MIT licensed, no strings',
-        description:
-          'Use it for client work, side projects or the company site. Star the repo if it saves you an afternoon.',
-        icon: 'tabler:license',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div
-        class="absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_20%,rgb(129_140_248/0.28),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(244_114_182/0.22),transparent_65%)] dark:bg-[radial-gradient(60%_55%_at_15%_20%,rgb(99_102_241/0.25),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(217_70_239/0.18),transparent_65%)]"
-      >
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-paper/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        <a href="#top" class="flex items-center gap-3" aria-label="China Electric Sourcing Guide home">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-sm bg-navy text-sm font-bold tracking-wider text-white"
+            >CE</span
+          >
+          <span class="leading-tight">
+            <span class="block text-sm font-bold tracking-wide text-navy">CHINA ELECTRIC</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[.19em] text-slate-500">Sourcing Guide</span
+            >
+          </span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+          <a class="transition hover:text-copper" href="#expertise">Expertise</a>
+          <a class="transition hover:text-copper" href="#products">Products</a>
+          <a class="transition hover:text-copper" href="#process">How It Works</a>
+          <a class="transition hover:text-copper" href="#about">About</a>
+        </nav>
+        <a
+          href="#contact"
+          class="rounded-sm bg-navy px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-copper"
+        >
+          Discuss Your Project <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </Fragment>
-  </QuickStart>
+    </header>
 
-  <!-- Features Widget *************** -->
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero-shape relative overflow-hidden text-white">
+        <div class="absolute inset-0 grid-texture opacity-30"></div>
+        <div
+          class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.12fr_.88fr] lg:px-8 lg:py-28"
+        >
+          <div>
+            <p class="eyebrow mb-6 text-xs font-bold uppercase text-amber-300">
+              Your Sourcing Partner in Yueqing, China
+            </p>
+            <h1 class="max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+              Source with clarity.<br />
+              <span class="text-amber-300">Inspect with confidence.</span>
+            </h1>
+            <p class="mt-7 max-w-xl text-lg leading-8 text-slate-200">
+              Independent, on-the-ground sourcing and quality control for electrical products—connecting your
+              requirements with the right manufacturers in China's electrical industry cluster.
+            </p>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center gap-3 rounded-sm bg-copper px-7 py-4 text-sm font-bold text-white transition hover:bg-amber-700"
+              >
+                Tell Me What You Need <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#process"
+                class="inline-flex items-center justify-center rounded-sm border border-white/30 px-7 py-4 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+              >
+                See How I Work
+              </a>
+            </div>
+            <div
+              class="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-xs font-medium text-slate-300"
+            >
+              <span><span class="mr-2 text-amber-300">●</span>Local industry knowledge</span>
+              <span><span class="mr-2 text-amber-300">●</span>Independent project support</span>
+              <span><span class="mr-2 text-amber-300">●</span>Clear communication</span>
+            </div>
+          </div>
 
-  <Features
-    id="features"
-    tagline="Features"
-    title="What you get with AstroWind"
-    subtitle="One of the most professional and comprehensive templates currently on the market. Most starred & forked Astro theme in 2022, 2023, 2024 and 2025."
-    items={[
-      {
-        title: 'Astro + Tailwind CSS Integration',
-        description:
-          'A seamless integration between two great frameworks that offer high productivity, performance and versatility. Now powered by Tailwind CSS v4.',
-        icon: 'tabler:brand-tailwind',
-      },
-      {
-        title: 'Ready-to-use Components',
-        description:
-          'Widgets made with Tailwind CSS v4 ready to be used in Marketing Websites, SaaS, Blogs, Personal Profiles, Small Business...',
-        icon: 'tabler:components',
-      },
-      {
-        title: 'Best Practices',
-        description:
-          'Creating secure, efficient, and user-friendly websites that deliver exceptional experiences and lasting value.',
-        icon: 'tabler:list-check',
-      },
-      {
-        title: 'Excellent Page Speed',
-        description:
-          'Having a good page speed impacts organic search ranking, improves user experience (UI/UX) and increase conversion rates.',
-        icon: 'tabler:rocket',
-      },
-      {
-        title: 'Search Engine Optimization (SEO)',
-        description:
-          "SEO lies in its ability to enhance a website's visibility, driving organic traffic and enabling it to reach a wider audience.",
-        icon: 'tabler:arrows-right-left',
-      },
-      {
-        title: 'Open to new ideas and contributions',
-        description:
-          'Embracing a culture that is open to new ideas and contributions is integral fostering innovation, collaboration, and a dynamic user experience.',
-        icon: 'tabler:bulb',
-      },
-    ]}
-  />
+          <div class="relative">
+            <div class="absolute -right-5 -top-5 h-24 w-24 border border-amber-300/40"></div>
+            <div class="relative border border-white/15 bg-white/[.06] p-5 backdrop-blur-sm sm:p-7">
+              <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                <span class="eyebrow text-[10px] font-bold uppercase text-amber-300">Field Notes / 01</span>
+                <span class="text-xs text-slate-300">Yueqing · Zhejiang</span>
+              </div>
+              <div class="mt-6 space-y-5">
+                <div class="flex gap-4">
+                  <span
+                    class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-amber-300/50 text-amber-300"
+                    >01</span
+                  >
+                  <div>
+                    <h3 class="font-semibold">Find the right supplier</h3>
+                    <p class="mt-1 text-sm leading-6 text-slate-300">
+                      Evaluate product fit, manufacturing capability and communication—not just a catalogue.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span
+                    class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-amber-300/50 text-amber-300"
+                    >02</span
+                  >
+                  <div>
+                    <h3 class="font-semibold">Verify before you commit</h3>
+                    <p class="mt-1 text-sm leading-6 text-slate-300">
+                      Check specifications, samples, production details and quality expectations.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span
+                    class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-amber-300/50 text-amber-300"
+                    >03</span
+                  >
+                  <div>
+                    <h3 class="font-semibold">Stay informed at every step</h3>
+                    <p class="mt-1 text-sm leading-6 text-slate-300">
+                      Receive practical updates, evidence and clear next-step recommendations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-7 flex items-center justify-between border-t border-white/15 pt-5">
+                <span class="text-xs text-slate-400">Local insight. Buyer-side perspective.</span>
+                <span class="text-xl text-amber-300" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <!-- Content Widget **************** -->
+      <!-- TRUST STRIP -->
+      <section class="border-b border-slate-200 bg-white">
+        <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-7 sm:grid-cols-4 lg:px-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-copper">Based in</p><p
+              class="mt-1 font-semibold text-navy"
+            >
+              Yueqing, Zhejiang
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-copper">Focus</p><p
+              class="mt-1 font-semibold text-navy"
+            >
+              Electrical Products
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-copper">Approach</p><p
+              class="mt-1 font-semibold text-navy"
+            >
+              Buyer-side Support
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-copper">Priority</p><p
+              class="mt-1 font-semibold text-navy"
+            >
+              Transparency & QC
+            </p>
+          </div>
+        </div>
+      </section>
 
-  <Content
-    isReversed
-    tagline="Inside template"
-    title="AstroWind's Blueprint: Fun Meets Functionality!"
-    items={[
-      {
-        title: 'Built on top of Astro v7',
-        description:
-          'Benefiting from the performance and developer-friendly features of this modern static site generator.',
-      },
-      {
-        title: 'Styled using Tailwind CSS v4',
-        description:
-          'Facilitating rapid design and consistent styling with this highly popular utility-first CSS framework.',
-      },
-      {
-        title: 'Cross-browser compatibility',
-        description:
-          'Ensure your website looks and functions consistently across various web browsers, delivering a seamless experience to all users.',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Colorful Image',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Building on modern foundations</h3>
-      Gain a competitive advantage by incorporating industry leading practices
-    </Fragment>
+      <!-- EXPERTISE -->
+      <section id="expertise" class="py-20 lg:py-24">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow text-xs font-bold uppercase text-copper">What I Do</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+              A local sourcing specialist.<br />On your side of the transaction.
+            </h2>
+            <p class="mt-5 leading-7 text-slate-600">
+              You don't need another sales pitch. You need someone who can help you ask better questions, assess the
+              details and make informed purchasing decisions from the source.
+            </p>
+          </div>
+          <div class="mt-12 grid gap-5 md:grid-cols-3">
+            <article
+              class="border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-amber-700/40 hover:shadow-lg"
+            >
+              <span class="text-xs font-bold text-copper">01 / SOURCING</span>
+              <h3 class="mt-5 text-xl font-semibold text-navy">Supplier Discovery & Verification</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Shortlist suitable manufacturers, review product capabilities and help verify supplier information
+                before you move forward.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                <li>— Supplier background checks</li><li>— Product and capability matching</li><li>
+                  — Quote and specification comparison
+                </li>
+              </ul>
+            </article>
+            <article
+              class="border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-amber-700/40 hover:shadow-lg"
+            >
+              <span class="text-xs font-bold text-copper">02 / QUALITY</span>
+              <h3 class="mt-5 text-xl font-semibold text-navy">On-Site Inspection & QC</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Reduce avoidable surprises through practical checks, clear inspection records and attention to the
+                details that matter.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                <li>— Sample and pre-shipment checks</li><li>— Visual and specification verification</li><li>
+                  — Photo/video evidence and reporting
+                </li>
+              </ul>
+            </article>
+            <article
+              class="border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-amber-700/40 hover:shadow-lg"
+            >
+              <span class="text-xs font-bold text-copper">03 / GUIDANCE</span>
+              <h3 class="mt-5 text-xl font-semibold text-navy">Product Selection & Coordination</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Translate your application requirements into a clear product brief and coordinate questions with local
+                suppliers.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                <li>— Application-based selection</li><li>— Technical clarification</li><li>
+                  — Order and production follow-up
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
+      <!-- PRODUCTS -->
+      <section id="products" class="bg-[#EFEEE9] py-20 lg:py-24">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="eyebrow text-xs font-bold uppercase text-copper">Product Focus</p>
+              <h2 class="mt-4 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+                Electrical products, sourced<br />with the right details in mind.
+              </h2>
+            </div>
+            <p class="max-w-lg text-sm leading-7 text-slate-600">
+              My work is focused on practical electrical enclosures and accessories from the Yueqing manufacturing
+              ecosystem. Share your drawings, dimensions or application—we can start with the requirements.
+            </p>
+          </div>
+          <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="group border border-slate-300 bg-paper p-6">
+              <div class="mb-8 flex h-28 items-center justify-center bg-navy/[.04]">
+                <svg
+                  viewBox="0 0 100 100"
+                  class="h-20 w-20 text-navy"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  ><rect x="24" y="13" width="52" height="74" rx="3"></rect><rect
+                    x="31"
+                    y="20"
+                    width="38"
+                    height="60"
+                    rx="2"></rect><circle cx="61" cy="50" r="2.5"></circle><path d="M37 30h26M37 36h26"></path></svg
+                >
+              </div>
+              <h3 class="font-semibold text-navy">Plastic Distribution Boxes</h3><p
+                class="mt-2 text-xs leading-5 text-slate-600"
+              >
+                Enclosures for electrical distribution and protection applications.
+              </p>
+            </div>
+            <div class="group border border-slate-300 bg-paper p-6">
+              <div class="mb-8 flex h-28 items-center justify-center bg-navy/[.04]">
+                <svg
+                  viewBox="0 0 100 100"
+                  class="h-20 w-20 text-navy"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  ><rect x="17" y="25" width="66" height="50" rx="5"></rect><rect
+                    x="24"
+                    y="32"
+                    width="52"
+                    height="36"
+                    rx="3"></rect><path d="M34 42h32M34 49h32M34 56h18"></path><circle cx="70" cy="60" r="2"
+                  ></circle></svg
+                >
+              </div>
+              <h3 class="font-semibold text-navy">ABS Waterproof Enclosures</h3><p
+                class="mt-2 text-xs leading-5 text-slate-600"
+              >
+                Weather-resistant enclosure options for demanding environments.
+              </p>
+            </div>
+            <div class="group border border-slate-300 bg-paper p-6">
+              <div class="mb-8 flex h-28 items-center justify-center bg-navy/[.04]">
+                <svg
+                  viewBox="0 0 100 100"
+                  class="h-20 w-20 text-navy"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  ><path d="M20 30h60v40H20z"></path><path d="M27 37h46v26H27zM20 45h7M20 55h7M73 45h7M73 55h7"
+                  ></path><path d="M38 37v26M50 37v26M62 37v26"></path></svg
+                >
+              </div>
+              <h3 class="font-semibold text-navy">PVC Cable Trunking</h3><p
+                class="mt-2 text-xs leading-5 text-slate-600"
+              >
+                Cable routing and organization solutions for installation projects.
+              </p>
+            </div>
+            <div class="group border border-slate-300 bg-paper p-6">
+              <div class="mb-8 flex h-28 items-center justify-center bg-navy/[.04]">
+                <svg
+                  viewBox="0 0 100 100"
+                  class="h-20 w-20 text-navy"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  ><path d="M22 35h56v30H22z"></path><path d="M31 35v-9h38v9M31 65v9h38v-9"></path><circle
+                    cx="35"
+                    cy="50"
+                    r="5"></circle><circle cx="65" cy="50" r="5"></circle><path d="M40 50h20"></path></svg
+                >
+              </div>
+              <h3 class="font-semibold text-navy">Electrical Accessories</h3><p
+                class="mt-2 text-xs leading-5 text-slate-600"
+              >
+                Related components and customized sourcing based on your brief.
+              </p>
+            </div>
+          </div>
+          <p class="mt-6 text-xs text-slate-500">
+            Product availability, specifications and compliance must be confirmed against each project and supplier.
+          </p>
+        </div>
+      </section>
 
-  <!-- Content Widget **************** -->
+      <!-- PROCESS -->
+      <section id="process" class="py-20 lg:py-24">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="text-center">
+            <p class="eyebrow text-xs font-bold uppercase text-copper">A Clear Process</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+              From inquiry to informed decision.
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl text-slate-600">
+              A straightforward workflow designed to keep your requirements, supplier communication and quality
+              expectations aligned.
+            </p>
+          </div>
+          <div class="mt-14 grid gap-8 md:grid-cols-4">
+            <div class="relative border-t-2 border-copper pt-5">
+              <span class="text-xs font-bold text-copper">STEP 01</span><h3 class="mt-3 font-semibold text-navy">
+                Share Your Brief
+              </h3><p class="mt-2 text-sm leading-6 text-slate-600">
+                Send specifications, target quantity, destination and any reference images.
+              </p>
+            </div>
+            <div class="relative border-t-2 border-slate-300 pt-5">
+              <span class="text-xs font-bold text-copper">STEP 02</span><h3 class="mt-3 font-semibold text-navy">
+                Review & Match
+              </h3><p class="mt-2 text-sm leading-6 text-slate-600">
+                Clarify requirements and identify suitable supplier or product options.
+              </p>
+            </div>
+            <div class="relative border-t-2 border-slate-300 pt-5">
+              <span class="text-xs font-bold text-copper">STEP 03</span><h3 class="mt-3 font-semibold text-navy">
+                Verify & Inspect
+              </h3><p class="mt-2 text-sm leading-6 text-slate-600">
+                Agree on checks, evidence and acceptance criteria before inspection.
+              </p>
+            </div>
+            <div class="relative border-t-2 border-slate-300 pt-5">
+              <span class="text-xs font-bold text-copper">STEP 04</span><h3 class="mt-3 font-semibold text-navy">
+                Report & Coordinate
+              </h3><p class="mt-2 text-sm leading-6 text-slate-600">
+                Receive findings and practical next steps to support your decision.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <Content
-    isAfterContent
-    items={[
-      {
-        title: 'High level of customization',
-        description: `Tailor the template effortlessly to match your brand's identity and requirements, making your website distinct and saving you time.`,
-      },
-      {
-        title: 'Multiple layout possibilities',
-        description:
-          'Explore various layout options to find the structure that best presents your content, enhancing user engagement and navigation.',
-      },
-      {
-        title: 'Fully responsive design',
-        description:
-          "Ensure your website's optimal performance on various devices and screen sizes, providing a consistent and enjoyable user experience.",
-      },
-      {
-        title: 'Integration of media',
-        description:
-          'Seamlessly incorporate images, videos, and multimedia elements that enhance your content and engage visitors effectively.',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1616674282942-2835e62d612e?auto=format&fit=crop&w=1600&q=80',
-      alt: 'Printed website wireframes on a black table',
-    }}
-  >
-    <Fragment slot="content">Ensure your online presence truly represents you.</Fragment>
+      <!-- ABOUT -->
+      <section id="about" class="border-y border-slate-200 bg-white">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[.8fr_1.2fr] lg:px-8 lg:py-24">
+          <div class="relative min-h-[260px] overflow-hidden bg-navy p-8 text-white">
+            <div class="absolute inset-0 grid-texture opacity-20"></div>
+            <div class="relative">
+              <p class="eyebrow text-xs font-bold uppercase text-amber-300">Local Perspective</p>
+              <p class="mt-7 text-3xl font-semibold leading-tight">Closer to the source.<br />Clearer for the buyer.</p>
+              <div class="mt-10 h-px w-16 bg-amber-300"></div>
+              <p class="mt-4 text-sm text-slate-300">Yueqing · Wenzhou · Zhejiang · China</p>
+            </div>
+          </div>
+          <div class="self-center">
+            <p class="eyebrow text-xs font-bold uppercase text-copper">About Your Local Partner</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-navy">
+              Practical support, grounded in the manufacturing region.
+            </h2>
+            <p class="mt-5 leading-7 text-slate-600">
+              I'm <strong class="text-navy">John Wang</strong>, an independent sourcing and quality-control specialist
+              based in Yueqing, Zhejiang—one of China's established electrical manufacturing areas.
+            </p>
+            <p class="mt-4 leading-7 text-slate-600">
+              I help overseas buyers navigate local suppliers with a buyer-focused approach: clear requirements,
+              transparent communication, careful verification and realistic expectations. My role is to help you make
+              better decisions—not to claim to be the factory.
+            </p>
+            <p class="mt-4 leading-7 text-slate-600">
+              Every project is different. The scope, inspection criteria, costs and deliverables are agreed in advance
+              so you know what support you are receiving.
+            </p>
+          </div>
+        </div>
+      </section>
 
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
+      <!-- CONTACT -->
+      <section id="contact" class="py-20 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.85fr_1.15fr] lg:px-8">
+          <div>
+            <p class="eyebrow text-xs font-bold uppercase text-copper">Start a Conversation</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+              Let's make your next sourcing decision clearer.
+            </h2>
+            <p class="mt-5 leading-7 text-slate-600">
+              Tell me what you're looking for. Product photos, drawings, specifications or a simple description are all
+              useful starting points.
+            </p>
+            <div class="mt-8 space-y-4">
+              <a
+                href="mailto:info@chinaelectricguide.com"
+                class="flex items-center gap-3 text-sm font-semibold text-navy hover:text-copper"
+              >
+                <span class="flex h-10 w-10 items-center justify-center border border-slate-300">✉</span> info@chinaelectricguide.com
+              </a>
+              <a
+                href="https://wa.me/8613800138000"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center gap-3 text-sm font-semibold text-navy hover:text-copper"
+              >
+                <span class="flex h-10 w-10 items-center justify-center border border-slate-300">↗</span> WhatsApp: +86 138
+                0013 8000
+              </a>
+            </div>
+            <div class="mt-9 border-l-2 border-copper pl-4">
+              <p class="text-sm font-semibold text-navy">Prefer a direct message?</p>
+              <p class="mt-1 text-sm leading-6 text-slate-600">
+                Contact me on WhatsApp for a quick initial discussion.
+              </p>
+            </div>
+          </div>
 
-  <!-- Content Widget **************** -->
+          <form
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            class="border border-slate-200 bg-white p-6 shadow-sm sm:p-9"
+          >
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="New Sourcing Inquiry - China Electric Sourcing Guide" />
+            <input type="hidden" name="from_name" value="China Electric Sourcing Guide Website" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                >Your Name *
+                <input
+                  required
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Full name"
+                  class="focus-ring mt-2 w-full border border-slate-300 bg-paper px-4 py-3 text-sm font-normal normal-case tracking-normal placeholder:text-slate-400"
+                />
+              </label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                >Business Email *
+                <input
+                  required
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@company.com"
+                  class="focus-ring mt-2 w-full border border-slate-300 bg-paper px-4 py-3 text-sm font-normal normal-case tracking-normal placeholder:text-slate-400"
+                />
+              </label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 sm:col-span-2"
+                >Product / Project
+                <input
+                  name="product"
+                  type="text"
+                  placeholder="e.g. ABS waterproof enclosure, custom electrical box..."
+                  class="focus-ring mt-2 w-full border border-slate-300 bg-paper px-4 py-3 text-sm font-normal normal-case tracking-normal placeholder:text-slate-400"
+                />
+              </label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 sm:col-span-2"
+                >How Can I Help? *
+                <textarea
+                  required
+                  name="message"
+                  rows="5"
+                  placeholder="Please share your requirements, estimated quantity, destination market and any questions."
+                  class="focus-ring mt-2 w-full resize-y border border-slate-300 bg-paper px-4 py-3 text-sm font-normal normal-case tracking-normal placeholder:text-slate-400"
+                ></textarea>
+              </label>
+            </div>
+            <button
+              type="submit"
+              class="mt-6 flex w-full items-center justify-center gap-3 bg-navy px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-copper"
+            >
+              Send Project Inquiry <span aria-hidden="true">→</span>
+            </button>
+            <p id="form-status" class="mt-4 text-sm text-slate-500" aria-live="polite">
+              Your details will only be used to respond to this inquiry.
+            </p>
+            <p class="mt-3 text-xs leading-5 text-slate-400">
+              Form delivery requires your own Web3Forms access key. Replace the placeholder before publishing.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
 
-  <Content
-    isReversed
-    isAfterContent
-    items={[
-      {
-        title: 'Enhanced user engagement',
-        description:
-          'Captivate your audience with interactive elements, intuitive navigation, and visually appealing layouts, encouraging longer visits.',
-      },
-      {
-        title: 'Continuous improvement',
-        description:
-          'Ensure your website stays aligned with the latest trends and technologies through regular updates and enhancements.',
-      },
-      {
-        title: 'Time and resource efficiency',
-        description:
-          'Skip the time-consuming process of building a website from scratch and launch your online presence sooner with AstroWind.',
-      },
-      {
-        title: 'Community support',
-        description: `Join the growing AstroWind community for insights, resources, and assistance, ensuring you're never alone on your web development journey.`,
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1611462985358-60d3498e0364?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Astronauts Image',
-    }}
-  >
-    <Fragment slot="content">Designed to foster growth and success.</Fragment>
+    <footer class="bg-[#081A2E] text-slate-300">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between lg:px-8"
+      >
+        <div>
+          <p class="text-sm font-bold tracking-wide text-white">CHINA ELECTRIC SOURCING GUIDE</p>
+          <p class="mt-1 text-xs text-slate-400">Independent sourcing & quality control support · Yueqing, China</p>
+        </div>
+        <div class="flex flex-wrap gap-5 text-xs">
+          <a href="#expertise" class="hover:text-amber-300">Expertise</a>
+          <a href="#products" class="hover:text-amber-300">Products</a>
+          <a href="#contact" class="hover:text-amber-300">Contact</a>
+          <a href="mailto:info@chinaelectricguide.com" class="hover:text-amber-300">Email</a>
+        </div>
+        <p class="text-xs text-slate-500">
+          © <span id="year"></span> China Electric Sourcing Guide. All rights reserved.
+        </p>
+      </div>
+    </footer>
 
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
+    <script is:inline>
+      // Dynamic year; no build tools or dependencies required.
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-  <!-- Steps Widget ****************** -->
-
-  <Steps
-    title="Get your dream website up and running in no time with AstroWind."
-    items={[
-      {
-        title: 'Step 1: <span class="font-medium">Download</span>',
-        description:
-          "Kickstart with GitHub! Either fork the AstroWind template or simply click 'Use this template'. Your canvas awaits, ready for your digital masterpiece. In just a few clicks, you've already set the foundation.",
-        icon: 'tabler:package',
-      },
-      {
-        title: 'Step 2: <span class="font-medium">Add content</span>',
-        description:
-          "Pour your vision into it. Add images, text, and all that jazz to breathe life into your digital space. Remember, it's the content that tells your story, so make it captivating.",
-        icon: 'tabler:letter-case',
-      },
-      {
-        title: 'Step 3: <span class="font-medium">Customize styles</span>',
-        description:
-          'Give it your personal touch. Tailor colors, fonts, and layouts until it feels just right. Your unique flair, amplified by AstroWind! Precision in design ensures a seamless user experience.',
-        icon: 'tabler:paint',
-      },
-      {
-        title: 'Ready!',
-        icon: 'tabler:check',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1616198814651-e71f960c3180?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80',
-      alt: 'Steps image',
-    }}
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="Most used widgets"
-    subtitle="Provides frequently used components for building websites using Tailwind CSS v4"
-    tagline="Components"
-    items={[
-      {
-        title: 'Headers',
-        description: "Ever tried driving without GPS? Boom! That's why websites need headers for direction.",
-        icon: 'flat-color-icons:template',
-      },
-      {
-        title: 'Heros',
-        description:
-          "Picture a superhero landing – epic, right? That's the job of a Hero section, making grand entrances!",
-        icon: 'flat-color-icons:gallery',
-      },
-      {
-        title: 'Features',
-        description:
-          'Where websites strut their stuff and show off superpowers. No holding back on the bragging rights here!',
-        icon: 'flat-color-icons:approval',
-      },
-      {
-        title: 'Content',
-        description:
-          "Dive into the meat and potatoes of a site; without it, you'd just be window shopping. Content is king.",
-        icon: 'flat-color-icons:document',
-      },
-      {
-        title: 'Call-to-Action',
-        description:
-          'That enthusiastic friend who\'s always urging, "Do it! Do it!"? Yeah, that\'s this button nudging you towards adventure.',
-        icon: 'flat-color-icons:advertising',
-      },
-      {
-        title: 'Pricing',
-        description: 'Behold the dessert menu of the website world. Tempting choices await, can you resist?',
-        icon: 'flat-color-icons:currency-exchange',
-      },
-      {
-        title: 'Testimonial',
-        description: 'Step into the gossip corner! Here, other visitors spill the beans and share the juicy details.',
-        icon: 'flat-color-icons:voice-presentation',
-      },
-      {
-        title: 'Contact',
-        description:
-          'Like a digital mailbox, but faster! Drop a line, ask a question, or send a virtual high-five. Ding! Message in.',
-        icon: 'flat-color-icons:business-contact',
-      },
-      {
-        title: 'Footers',
-        description: "The footer's like the credits of a movie but sprinkled with easter eggs. Time to hunt!",
-        icon: 'flat-color-icons:database',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Features2>
-
-  <!-- Timeline Widget **************** -->
-
-  <Timeline
-    id="story"
-    layout="alternate"
-    tagline="Our story"
-    title="One template, since 2022"
-    subtitle="Started before Astro 1.0 shipped, shaped by every Astro release since, and by the people who kept sending pull requests."
-    items={[
-      {
-        date: 'June 2022',
-        title: 'A template for a framework still in beta',
-        description:
-          'AstroWind starts on Astro 1.0 beta with a handful of pages, a few widgets and one idea: a website can be fast, simple and good-looking at the same time.',
-        icon: 'tabler:rocket',
-      },
-      {
-        date: '2022',
-        title: 'The most starred Astro theme, in its first year',
-        description:
-          'By December it is the most starred theme in the Astro ecosystem, a place it would hold year after year. The first pull requests from strangers arrive, and they keep coming.',
-        icon: 'tabler:star-filled',
-      },
-      {
-        date: '2022–2023',
-        title: 'The busiest stretch',
-        description:
-          'Astro grows fast and the template grows with it: collections for content, better images, page transitions. The blog matures, the widgets double, the road to 1.0 begins, and more people than ever send pull requests.',
-        icon: 'tabler:users-group',
-      },
-      {
-        date: '2024',
-        title: 'Polish',
-        description:
-          'Astro 4, and a year of small, careful improvements, most of them sent in by contributors: accessibility, tooling, ways to edit and ways to deploy. Three thousand stars by September.',
-        icon: 'tabler:puzzle',
-      },
-      {
-        date: '2025',
-        title: 'Steady, and quieter',
-        description:
-          'Astro 5 and regular updates. Fewer commits, nothing broken, and the stars kept coming: five thousand by October.',
-        icon: 'tabler:refresh',
-      },
-      {
-        date: '2026',
-        title: 'Astro 7 and Tailwind CSS 4',
-        description:
-          'Two framework majors in one year. The template gets a new generation of widgets, complete landing pages, a blog that finally reads like documentation, and a guide so coding assistants know their way around.',
-        icon: 'tabler:sparkles',
-      },
-      {
-        date: '2026',
-        title: 'Release v1',
-        description:
-          'Four years after the first commit, the demo has no placeholders left: every page, every landing page and every post is real, and the template is ready for whatever comes next.',
-        icon: 'tabler:circle-check-filled',
-        highlight: true,
-      },
-      { icon: 'tabler:dots', ghost: true },
-    ]}
-  />
-
-  <!-- Note Widget ******************* -->
-
-  <Note title="Philosophy:" description="Simplicity, Best Practices and High Performance" />
-
-  <!-- HighlightedPosts Widget ******* -->
-
-  <BlogHighlightedPosts
-    title="Find out more content in our Blog"
-    postIds={[
-      'get-started-website-with-astro-tailwind-css',
-      'how-to-customize-astrowind-to-your-brand',
-      'useful-resources-to-create-websites',
-      'landing',
-    ]}
-    information={`The blog is used to display AstroWind documentation.
-                        Each new article will be an important step that you will need to know to be an expert in creating a website using Astro v7 + Tailwind CSS v4.
-                        Astro is a very interesting technology. Thanks.
-                `}
-  />
-
-  <!-- FAQs Widget ******************* -->
-
-  <FAQs
-    id="faqs"
-    title="Frequently Asked Questions"
-    subtitle="The questions people ask before they clone the repository, answered briefly. For step-by-step tasks, the repository ships skills your AI coding assistant can follow."
-    tagline="FAQs"
-    schema
-    items={[
-      {
-        title: 'What is AstroWind?',
-        description:
-          'A free, open-source template for Astro and Tailwind CSS: a static site with a header, footer, twenty-plus reusable widgets, a Markdown/MDX blog, dark mode, RTL support, image optimisation, SEO metadata and an RSS feed, ready to be customised and deployed anywhere static files are served.',
-      },
-      {
-        title: 'What do I need to start?',
-        description:
-          'A current Node.js (the exact minimum is in <code>package.json</code>) and a terminal. Run <code>npm create astro@latest -- --template arthelokyo/astrowind</code>, then <code>npm run dev</code>. Site name, URL, metadata and blog options live in <code>src/config.yaml</code>; colours and fonts in <code>src/components/CustomStyles.astro</code>.',
-      },
-      {
-        title: 'Can I use it for a site without a blog?',
-        description:
-          'Yes. Set <code>apps.blog.isEnabled: false</code> in <code>src/config.yaml</code> and the blog routes, the RSS feed and the post widgets disappear from the build. The rest of the template is unaffected.',
-      },
-      {
-        title: 'How do I change colours, fonts and the logo?',
-        description:
-          'Colours are CSS variables in <code>src/components/CustomStyles.astro</code> (light and dark), fonts are configured in <code>astro.config.ts</code> through Astro’s Fonts API, and the logo is <code>src/components/Logo.astro</code>. The same variables also feed the shadcn/ui-compatible tokens, so shadcn-style components pick up your theme.',
-      },
-      {
-        title: 'Does it work with an AI coding assistant?',
-        description:
-          'It is built for it. The repository includes <code>AGENTS.md</code> with the project conventions and a <code>.agents/skills/</code> folder with step-by-step guides for common tasks (disable the blog, set an Open Graph image, deploy under a base path, connect a CMS, deploy to Cloudflare…), so tools like Claude Code, Codex or Cursor can do them reliably.',
-      },
-      {
-        title: 'Where can I deploy it and what does it cost?',
-        description:
-          'Anywhere that serves static files: Vercel, Netlify, Cloudflare, GitHub Pages, an nginx container (a Dockerfile is included) or your own server. The template is MIT licensed and free for personal and commercial projects.',
-      },
-    ]}
-  />
-
-  <!-- Stats Widget ****************** -->
-
-  <Stats
-    id="stats"
-    countUp
-    stats={[
-      { title: 'GitHub stars', amount: '6K' },
-      { title: 'Forks', amount: '1.7K' },
-      { title: 'Ready-made widgets', amount: '34' },
-      { title: 'Lighthouse score', amount: '100' },
-    ]}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Get template',
-        href: 'https://github.com/arthelokyo/astrowind',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-    ]}
-  >
-    <Fragment slot="title">
-      Astro&nbsp;+&nbsp;<br class="block sm:hidden" /><span class="sm:whitespace-nowrap">Tailwind CSS</span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Free, open source and production-ready. <br class="hidden md:inline" />Clone it, replace the content and deploy.
-    </Fragment>
-  </CallToAction>
-</Layout>
+      // Friendly status message. Web3Forms handles the actual form submission.
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', function () {
+        status.textContent = 'Sending your inquiry… Please wait for the form service confirmation.';
+      });
+    </script>
+  </body>
+</html>
