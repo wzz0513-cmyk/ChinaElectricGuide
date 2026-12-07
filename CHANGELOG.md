@@ -4,6 +4,13 @@
 
 ---
 
+## v1.3 — 升级 100% 纯表单防骚扰联系模式 (2026-12-07)
+- **零曝光防骚扰**：彻底移除首页与文章页上的明文手机号、WhatsApp 链接及未开通 MX 记录的 `info@chinaelectricguide.com` 邮箱链接，防止爬虫抓取与诈骗骚扰，同时避免客户发错邮箱退信
+- **双向高效建联**：在首页询盘表单与文章页 QC 清单表单中新增「Your WhatsApp / Phone (optional)」选填栏，由真实买家主动留号，站长筛选后再主动联系
+- **优化表单交互**：清理 `script.js` 中的旧邮箱回退逻辑，全部统一走 Web3Forms 安全异步投递
+
+---
+
 ## v1.2 — 新增户外 ABS 防水盒采购避坑指南与专属配图 (2026-12-07)
 - **新增深度指南页**：发布 `/guides/abs-waterproof-enclosures/`（《Sourcing Outdoor ABS Waterproof Enclosures from China: 6 Insider Pitfalls Buyers Miss》），包含目录导览、对比参数表、3 步 QC 协议及内置 Web3Forms 检货清单领取表单
 - **新增定制工业配图**：生成并引入 `assets/abs-enclosure-seal-guide.jpg`（展示 ABS 防水盒凹凸咬合边、PU 发泡密封圈、安装耳与配套防水接头细节）

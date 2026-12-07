@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v1.2 (新增户外ABS防水盒采购指南文章页与配图) | Updated: 2026-12-07 -->
+<!-- Version: v1.3 (升级纯表单防骚扰联系模式，新增客户WhatsApp选填栏) | Updated: 2026-12-07 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -621,20 +621,8 @@
           <p class="kicker kicker-copper">07 / Begin with a brief</p>
           <h2 class="contact-heading">Tell me what<br>you're looking for.</h2>
           <p class="contact-copy">
-            A product photo, technical drawing, target specification, or a few lines about your project is enough to start a useful conversation.
+            A product photo description, target specification, or a few lines about your project is enough to start a useful conversation. To keep communication focused and spam-free, all new projects start via this brief — leave your WhatsApp number if you prefer a direct reply there.
           </p>
-
-          <!-- TODO: Replace with your real business email and WhatsApp number -->
-          <div class="contact-channels">
-            <a class="contact-link" href="mailto:info@chinaelectricguide.com">
-              <span class="icon-arrow" aria-hidden="true">↗</span>
-              <span>info@chinaelectricguide.com</span>
-            </a>
-            <a class="contact-link" href="https://wa.me/8613800138000" target="_blank" rel="noopener noreferrer">
-              <span class="icon-arrow" aria-hidden="true">↗</span>
-              <span>WhatsApp +86 138 0013 8000</span>
-            </a>
-          </div>
 
           <div class="contact-meta-box">
             <div class="contact-meta-row">
@@ -644,6 +632,10 @@
             <div class="contact-meta-row">
               <span>Time Zone</span>
               <span>China Standard Time (UTC+8)</span>
+            </div>
+            <div class="contact-meta-row">
+              <span>Direct WhatsApp</span>
+              <span>Shared upon inquiry (spam-free)</span>
             </div>
             <div class="contact-meta-row">
               <span>Response</span>
@@ -657,7 +649,6 @@
           class="inquiry-form col-contact-right reveal"
           action="https://api.web3forms.com/submit"
           method="POST"
-          data-fallback-email="info@chinaelectricguide.com"
         >
           <!-- Web3Forms Access Key synced from your ChinaElectricGuide repo -->
           <input type="hidden" name="access_key" value="8cb73764-948a-4eed-8565-3a6ba1123ec0">
@@ -673,6 +664,11 @@
           <label class="field-group">
             <span class="field-label">Business email *</span>
             <input required type="email" name="email" autocomplete="email" placeholder="name@company.com" class="field-control">
+          </label>
+
+          <label class="field-group">
+            <span class="field-label">Your WhatsApp / Phone (optional)</span>
+            <input type="tel" name="whatsapp" autocomplete="tel" placeholder="e.g. +1 555 234 5678 — if you prefer a WhatsApp reply" class="field-control">
           </label>
 
           <label class="field-group">

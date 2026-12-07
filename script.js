@@ -96,7 +96,7 @@
     });
   });
 
-  // 7. AJAX Contact Form (Web3Forms) with graceful direct-email fallback
+  // 7. AJAX Contact Form (Web3Forms — pure-form spam-free inquiry handling)
   const form = document.getElementById('inquiry');
   const statusEl = document.getElementById('status');
   const submitBtn = document.getElementById('submit-btn');
@@ -105,36 +105,7 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      const accessKeyInput = form.querySelector('input[name="access_key"]');
-      const accessKey = accessKeyInput ? accessKeyInput.value.trim() : '';
-      const contactEmail = form.getAttribute('data-fallback-email') || 'info@chinaelectricguide.com';
-
       const formData = new FormData(form);
-      const name = String(formData.get('name') || '').trim();
-      const email = String(formData.get('email') || '').trim();
-      const service = String(formData.get('service') || '').trim();
-      const product = String(formData.get('product') || '').trim();
-      const message = String(formData.get('message') || '').trim();
-
-      const buildMailtoLink = () => {
-        const subject = encodeURIComponent(
-          `Sourcing Inquiry${product ? ` — ${product}` : ''} (${name || 'Website Visitor'})`
-        );
-        const body = encodeURIComponent(
-          `Name: ${name}\nEmail: ${email}\nService: ${service}\nProduct / Project: ${product}\n\nRequirements:\n${message}`
-        );
-        return `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-      };
-
-      // If Web3Forms key is not yet configured, open a clean mailto fallback rather than failing
-      if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-        statusEl.className = 'form-status is-success';
-        statusEl.innerHTML =
-          `Your inquiry draft is ready. <a href="${buildMailtoLink()}">Click here to send via your email client</a>, or reach out directly via WhatsApp on the left.`;
-        window.location.href = buildMailtoLink();
-        return;
-      }
-
       const originalLabel = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Sending inquiry…</span><span>···</span>';
@@ -154,14 +125,14 @@
           form.reset();
           statusEl.className = 'form-status is-success';
           statusEl.textContent =
-            'Thank you — your sourcing brief has been received. I will review the details and reply directly, typically within 12 hours.';
+            'Thank you — your brief has been received. John will review your requirements and reply directly via email or WhatsApp (if provided), typically within 12 hours.';
         } else {
           throw new Error(result.message || 'Submission failed');
         }
       } catch (_err) {
         statusEl.className = 'form-status is-error';
-        statusEl.innerHTML =
-          `Direct form delivery could not be completed right now. Please <a href="${buildMailtoLink()}">send your brief via email</a> or message on WhatsApp instead.`;
+        statusEl.textContent =
+          'Your message could not be delivered right now due to a network interruption. Your text is still saved above — please check your connection and try sending again.';
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalLabel;

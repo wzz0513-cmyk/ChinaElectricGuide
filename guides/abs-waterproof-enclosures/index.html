@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v1.2 (新增户外ABS防水盒采购指南文章页与配图) | Updated: 2026-12-07 -->
+<!-- Version: v1.3 (升级纯表单防骚扰联系模式，新增客户WhatsApp选填栏) | Updated: 2026-12-07 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -324,7 +324,6 @@
               class="article-cta-form"
               action="https://api.web3forms.com/submit"
               method="POST"
-              data-fallback-email="info@chinaelectricguide.com"
             >
               <input type="hidden" name="access_key" value="8cb73764-948a-4eed-8565-3a6ba1123ec0">
               <input type="hidden" name="subject" value="Checklist Request — Outdoor ABS Waterproof Enclosures Guide">
@@ -345,6 +344,11 @@
                 </label>
               </div>
 
+              <label class="field-group" style="margin-bottom: 0;">
+                <span class="field-label">Your WhatsApp / Phone (optional)</span>
+                <input type="tel" name="whatsapp" autocomplete="tel" placeholder="e.g. +1 555 234 5678 — if you prefer a WhatsApp reply" class="field-control">
+              </label>
+
               <label class="field-group" style="margin-bottom: 4px;">
                 <span class="field-label">Enclosure specs or supplier question (optional)</span>
                 <textarea name="message" rows="3" placeholder="Share dimensions, target IP rating, quantity, or ask for the Yueqing Inspection Checklist..." class="field-control"></textarea>
@@ -356,13 +360,12 @@
               </button>
 
               <p id="status" class="form-status" aria-live="polite">
-                No spam — direct buyer-side response from John Wang in Yueqing, typically within 12 hours.
+                No spam — direct buyer-side response from John Wang in Yueqing via email or WhatsApp, typically within 12 hours.
               </p>
             </form>
 
             <div class="article-cta-links">
-              <a href="mailto:info@chinaelectricguide.com">↗ info@chinaelectricguide.com</a>
-              <a href="https://wa.me/8613800138000" target="_blank" rel="noopener noreferrer">↗ WhatsApp +86 138 0013 8000</a>
+              <a href="../../#contact">↗ Full Project Brief Form</a>
               <a href="../../">← Back to China Electric Sourcing Guide</a>
             </div>
           </section>
