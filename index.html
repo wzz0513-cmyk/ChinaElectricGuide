@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<!-- Version: v1.5 (接入自有 Cloudflare Worker 私有表单邮件接口，稳定直达 Gmail) | Updated: 2026-12-07 -->
+<!-- Version: v1.6 (全站基础 SEO 优化：精简 Title/Description、强化 H1 关键词、补齐结构化数据与 404 noindex) | Updated: 2026-12-07 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>China Electric Sourcing Guide — Independent Electrical Sourcing &amp; QC in Yueqing</title>
-  <meta name="description" content="Buyer-side sourcing, supplier verification, and on-site quality control in Yueqing, Wenzhou — China's electrical manufacturing cluster. Distribution boxes, ABS/PC enclosures, and PVC cable trunking.">
+  <title>Yueqing Electrical Sourcing &amp; QC | China Electric Sourcing Guide</title>
+  <meta name="description" content="Independent Yueqing electrical sourcing &amp; QC in China: plastic distribution boxes, ABS waterproof enclosures, PVC cable trunking, and factory audits.">
   <meta name="theme-color" content="#0F294A">
   <meta name="robots" content="index, follow">
 
   <!-- Canonical & Open Graph -->
   <link rel="canonical" href="https://chinaelectricguide.com/">
+  <meta property="og:site_name" content="China Electric Sourcing Guide">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chinaelectricguide.com/">
-  <meta property="og:title" content="China Electric Sourcing Guide — Local Insight. Better Sourcing.">
-  <meta property="og:description" content="Independent buyer-side sourcing, factory verification, and quality control in Yueqing, China's electrical manufacturing region.">
+  <meta property="og:title" content="Yueqing Electrical Sourcing &amp; QC | China Electric Sourcing Guide">
+  <meta property="og:description" content="Independent Yueqing electrical sourcing &amp; QC in China: plastic distribution boxes, ABS waterproof enclosures, PVC cable trunking, and factory audits.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85">
+  <meta property="og:image:alt" content="Yueqing China electrical manufacturing and independent quality control">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="China Electric Sourcing Guide — Local Insight. Better Sourcing.">
-  <meta name="twitter:description" content="Independent buyer-side sourcing, factory verification, and quality control in Yueqing, China.">
+  <meta name="twitter:title" content="Yueqing Electrical Sourcing &amp; QC | China Electric Sourcing Guide">
+  <meta name="twitter:description" content="Independent Yueqing electrical sourcing &amp; QC in China for distribution boxes, ABS waterproof enclosures, and PVC cable trunking.">
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F294A'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23F8F7F4' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='22' fill='%23F8F7F4'%3ECE%3Ctspan fill='%23FCD34D'%3E/%3C/tspan%3E%3C/text%3E%3C/svg%3E">
@@ -31,31 +34,86 @@
   <!-- Production Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Structured Data (JSON-LD for Google B2B Discovery) -->
+  <!-- Structured Data (JSON-LD for Google B2B Discovery & FAQ Rich Results) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "China Electric Sourcing Guide",
-    "url": "https://chinaelectricguide.com/",
-    "description": "Independent buyer-side electrical sourcing, supplier verification, and on-site quality control in Yueqing, Wenzhou, Zhejiang, China.",
-    "founder": {
-      "@type": "Person",
-      "name": "John Wang",
-      "jobTitle": "Independent Sourcing & Quality Control Specialist"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Yueqing, Wenzhou",
-      "addressRegion": "Zhejiang",
-      "addressCountry": "CN"
-    },
-    "areaServed": "Worldwide",
-    "serviceType": [
-      "Electrical Product Sourcing",
-      "Supplier Verification",
-      "On-Site Quality Control Inspection",
-      "Sample & Specification Review"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "China Electric Sourcing Guide",
+        "url": "https://chinaelectricguide.com/"
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "China Electric Sourcing Guide",
+        "url": "https://chinaelectricguide.com/",
+        "description": "Independent buyer-side Yueqing electrical sourcing, supplier verification, and on-site quality control for plastic distribution boxes, ABS waterproof enclosures, and PVC cable trunking.",
+        "founder": {
+          "@type": "Person",
+          "name": "John Wang",
+          "jobTitle": "Independent Sourcing & Quality Control Specialist"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Yueqing, Wenzhou",
+          "addressRegion": "Zhejiang",
+          "addressCountry": "CN"
+        },
+        "areaServed": "Worldwide",
+        "serviceType": [
+          "Yueqing Electrical Sourcing",
+          "ABS Waterproof Enclosures Sourcing",
+          "PVC Cable Trunking Sourcing",
+          "Supplier Verification & Factory Audits",
+          "On-Site Quality Control Inspection"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do you work independently of factories?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. My role is strictly buyer-side. You see actual factory quotes and details directly, and any service fee is agreed transparently with you based on project scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you verify a supplier I already found on Alibaba or Made-in-China?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. For suppliers in Yueqing or the wider Wenzhou / Zhejiang region, I conduct background checks, visit the facility, verify production lines, and inspect samples or finished goods before you wire funds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What order sizes or MOQs do you support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "I support both growing importers placing trial orders and established distributors managing container loads or OEM tooling projects."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you collect and consolidate samples from multiple suppliers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Samples can be collected locally, checked visually against your brief, and consolidated into a single express shipment to your address."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does an on-site QC inspection report include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every check covers quantity count, visual and dimensional measurements, key fit and sealing checks, labeling, and export carton condition with timestamped photos and short videos."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -135,6 +193,7 @@
             <p class="hero-lead-eyebrow">A buyer-side perspective on Chinese electrical manufacturing.</p>
             <h1 class="hero-title">
               SOURCE<br><span class="accent">WITH</span> CLARITY.
+              <span class="hero-title-sub">Independent Yueqing electrical sourcing &amp; QC for plastic distribution boxes, ABS waterproof enclosures, and PVC cable trunking.</span>
             </h1>
             <div class="hero-cta-row">
               <p class="hero-copy">

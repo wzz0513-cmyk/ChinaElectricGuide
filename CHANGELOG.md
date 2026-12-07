@@ -4,6 +4,13 @@
 
 ---
 
+## v1.6 — 全站基础 SEO 体检与深度优化 (2026-12-07)
+- **精准 Meta 与 Title 长度控制**：将首页与指南页 `<title>` 优化至 63–64 字符、`<meta name="description">` 优化至 149–150 字符，完整覆盖 `Yueqing electrical sourcing`、`ABS waterproof enclosures`、`PVC cable trunking`、`plastic distribution boxes` 等 B2B 核心词且避免在 Google 搜索结果中被截断
+- **强化 H1 语义与唯一性**：全站每页保持唯一规范 `<h1>`，在首页 Hero 主标题内补充清晰可见的电气采购副标题，提升核心关键词权重
+- **补齐结构化数据与抓取规范**：首页新增 `WebSite` 与 `FAQPage` JSON-LD，指南页新增 `BreadcrumbList` JSON-LD，补齐 `og:site_name` / `og:locale` / `og:image:alt`；修复 `404.html` 深层路径样式引用并添加 `noindex, follow`；核验 `robots.txt` 与 `sitemap.xml` 格式零报错
+
+---
+
 ## v1.5 — 接入自有 Cloudflare Worker 私有表单邮件接口 (2026-12-07)
 - **零第三方依赖高可用架构**：替换在实测中出现 521 宕机的 FormSubmit，全面接入自有 Cloudflare Worker（`chinaelectric-inquiry`）+ Cloudflare Email Routing 原生发信通道，每日 10 万次免费额度、不依赖第三方表单平台
 - **直达 Gmail 且支持一键回复**：发件人使用已验证域名 `noreply@chinaelectricguide.com` 并自动附带买家 `Reply-To`，站长在 `wzz0513@gmail.com` 可直接点击回复海外买家，同时网页代码依然零暴露个人邮箱与 WhatsApp 号码

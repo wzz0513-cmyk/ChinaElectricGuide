@@ -434,6 +434,18 @@ p {
   color: var(--amber);
 }
 
+.hero-title-sub {
+  display: block;
+  margin-top: 22px;
+  max-width: 620px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.86);
+}
+
 .hero-cta-row {
   margin-top: 32px;
   display: flex;
