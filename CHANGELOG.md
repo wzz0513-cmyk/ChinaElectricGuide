@@ -4,6 +4,12 @@
 
 ---
 
+## v1.7 — 精简首页结构，移除 02 产品重点区块 (2026-12-07)
+- **移除产品重点区块**：按用户需求完整删除首页 `02 / Product Focus` 区块，保留其余全部内容模块
+- **排版与导航顺延**：将 `Field Guides` 专栏顺延为 `02 / Field Guides` 并切换暖灰底色（`section-alt`），保持首页交替视觉节奏；同步清理首页与指南页顶部导航、移动端抽屉、Hero 副按钮和页脚中的 `#products` 旧锚点链接
+
+---
+
 ## v1.6 — 全站基础 SEO 体检与深度优化 (2026-12-07)
 - **精准 Meta 与 Title 长度控制**：将首页与指南页 `<title>` 优化至 63–64 字符、`<meta name="description">` 优化至 149–150 字符，完整覆盖 `Yueqing electrical sourcing`、`ABS waterproof enclosures`、`PVC cable trunking`、`plastic distribution boxes` 等 B2B 核心词且避免在 Google 搜索结果中被截断
 - **强化 H1 语义与唯一性**：全站每页保持唯一规范 `<h1>`，在首页 Hero 主标题内补充清晰可见的电气采购副标题，提升核心关键词权重
