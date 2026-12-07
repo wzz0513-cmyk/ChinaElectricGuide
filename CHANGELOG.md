@@ -4,6 +4,12 @@
 
 ---
 
+## v1.4 — 切换表单后端为免费 FormSubmit 并对接 Cloudflare 转发 (2026-12-07)
+- **替换表单通道**：将首页与指南页表单从旧 Web3Forms 切换为免费不限次数的 **FormSubmit**（`https://formsubmit.co/ajax/info@chinaelectricguide.com`），配合 Cloudflare Email Routing 自动转发至 `wzz0513@gmail.com`
+- **保留零曝光安全**：网页中不出现站长个人 Gmail 和 WhatsApp 号码，并内置 `_honey` 蜜罐防垃圾机制与表格化邮件模板（`_template=table`）
+
+---
+
 ## v1.3 — 升级 100% 纯表单防骚扰联系模式 (2026-12-07)
 - **零曝光防骚扰**：彻底移除首页与文章页上的明文手机号、WhatsApp 链接及未开通 MX 记录的 `info@chinaelectricguide.com` 邮箱链接，防止爬虫抓取与诈骗骚扰，同时避免客户发错邮箱退信
 - **双向高效建联**：在首页询盘表单与文章页 QC 清单表单中新增「Your WhatsApp / Phone (optional)」选填栏，由真实买家主动留号，站长筛选后再主动联系

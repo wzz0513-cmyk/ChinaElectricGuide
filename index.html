@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v1.3 (升级纯表单防骚扰联系模式，新增客户WhatsApp选填栏) | Updated: 2026-12-07 -->
+<!-- Version: v1.4 (切换表单为免费 FormSubmit 并对接 info@chinaelectricguide.com 转发) | Updated: 2026-12-07 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -647,14 +647,14 @@
         <form
           id="inquiry"
           class="inquiry-form col-contact-right reveal"
-          action="https://api.web3forms.com/submit"
+          action="https://formsubmit.co/info@chinaelectricguide.com"
+          data-ajax-endpoint="https://formsubmit.co/ajax/info@chinaelectricguide.com"
           method="POST"
         >
-          <!-- Web3Forms Access Key synced from your ChinaElectricGuide repo -->
-          <input type="hidden" name="access_key" value="8cb73764-948a-4eed-8565-3a6ba1123ec0">
-          <input type="hidden" name="subject" value="Sourcing Inquiry — China Electric Sourcing Guide">
-          <input type="hidden" name="from_name" value="China Electric Sourcing Guide">
-          <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="_subject" value="Sourcing Inquiry — China Electric Sourcing Guide">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
 
           <label class="field-group">
             <span class="field-label">Your name *</span>

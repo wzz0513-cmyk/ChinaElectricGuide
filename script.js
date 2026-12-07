@@ -96,7 +96,7 @@
     });
   });
 
-  // 7. AJAX Contact Form (Web3Forms — pure-form spam-free inquiry handling)
+  // 7. AJAX Contact Form (FormSubmit — pure-form spam-free inquiry handling)
   const form = document.getElementById('inquiry');
   const statusEl = document.getElementById('status');
   const submitBtn = document.getElementById('submit-btn');
@@ -105,6 +105,8 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
+      const endpoint =
+        form.getAttribute('data-ajax-endpoint') || form.getAttribute('action');
       const formData = new FormData(form);
       const originalLabel = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -113,15 +115,17 @@
       statusEl.textContent = 'Submitting your brief securely…';
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: { Accept: 'application/json' },
           body: formData,
         });
 
         const result = await response.json();
+        const isSuccess =
+          response.ok && (result.success === true || result.success === 'true');
 
-        if (response.ok && result.success) {
+        if (isSuccess) {
           form.reset();
           statusEl.className = 'form-status is-success';
           statusEl.textContent =
@@ -129,10 +133,16 @@
         } else {
           throw new Error(result.message || 'Submission failed');
         }
-      } catch (_err) {
+      } catch (err) {
         statusEl.className = 'form-status is-error';
-        statusEl.textContent =
-          'Your message could not be delivered right now due to a network interruption. Your text is still saved above — please check your connection and try sending again.';
+        const msg = err && err.message ? String(err.message) : '';
+        if (/activat/i.test(msg)) {
+          statusEl.textContent =
+            'Form activation email has been sent to the site owner inbox. Once activated, submissions will deliver automatically.';
+        } else {
+          statusEl.textContent =
+            'Your message could not be delivered right now due to a network interruption. Your text is still saved above — please check your connection and try sending again.';
+        }
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalLabel;
