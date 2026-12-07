@@ -96,7 +96,7 @@
     });
   });
 
-  // 7. AJAX Contact Form (FormSubmit — pure-form spam-free inquiry handling)
+  // 7. AJAX Contact Form (Private Cloudflare Worker — spam-free direct email delivery)
   const form = document.getElementById('inquiry');
   const statusEl = document.getElementById('status');
   const submitBtn = document.getElementById('submit-btn');
@@ -108,6 +108,11 @@
       const endpoint =
         form.getAttribute('data-ajax-endpoint') || form.getAttribute('action');
       const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((value, key) => {
+        payload[key] = typeof value === 'string' ? value : '';
+      });
+
       const originalLabel = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Sending inquiry…</span><span>···</span>';
@@ -117,8 +122,11 @@
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: formData,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
         });
 
         const result = await response.json();
@@ -133,16 +141,10 @@
         } else {
           throw new Error(result.message || 'Submission failed');
         }
-      } catch (err) {
+      } catch (_err) {
         statusEl.className = 'form-status is-error';
-        const msg = err && err.message ? String(err.message) : '';
-        if (/activat/i.test(msg)) {
-          statusEl.textContent =
-            'Form activation email has been sent to the site owner inbox. Once activated, submissions will deliver automatically.';
-        } else {
-          statusEl.textContent =
-            'Your message could not be delivered right now due to a network interruption. Your text is still saved above — please check your connection and try sending again.';
-        }
+        statusEl.textContent =
+          'Your message could not be delivered right now due to a network interruption. Your text is still saved above — please check your connection and try sending again.';
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalLabel;

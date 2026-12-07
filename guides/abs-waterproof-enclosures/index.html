@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v1.4 (切换表单为免费 FormSubmit 并对接 info@chinaelectricguide.com 转发) | Updated: 2026-12-07 -->
+<!-- Version: v1.5 (接入自有 Cloudflare Worker 私有表单邮件接口，稳定直达 Gmail) | Updated: 2026-12-07 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -322,13 +322,11 @@
             <form
               id="inquiry"
               class="article-cta-form"
-              action="https://formsubmit.co/info@chinaelectricguide.com"
-              data-ajax-endpoint="https://formsubmit.co/ajax/info@chinaelectricguide.com"
+              action="https://chinaelectric-inquiry.wzz0513-cab.workers.dev"
+              data-ajax-endpoint="https://chinaelectric-inquiry.wzz0513-cab.workers.dev"
               method="POST"
             >
               <input type="hidden" name="_subject" value="Checklist Request — Outdoor ABS Waterproof Enclosures Guide">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="service" value="Yueqing Enclosure Pre-Shipment Inspection Checklist">
               <input type="hidden" name="product" value="Outdoor ABS Waterproof Enclosures">
               <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">

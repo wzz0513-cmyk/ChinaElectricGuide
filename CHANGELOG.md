@@ -4,6 +4,12 @@
 
 ---
 
+## v1.5 — 接入自有 Cloudflare Worker 私有表单邮件接口 (2026-12-07)
+- **零第三方依赖高可用架构**：替换在实测中出现 521 宕机的 FormSubmit，全面接入自有 Cloudflare Worker（`chinaelectric-inquiry`）+ Cloudflare Email Routing 原生发信通道，每日 10 万次免费额度、不依赖第三方表单平台
+- **直达 Gmail 且支持一键回复**：发件人使用已验证域名 `noreply@chinaelectricguide.com` 并自动附带买家 `Reply-To`，站长在 `wzz0513@gmail.com` 可直接点击回复海外买家，同时网页代码依然零暴露个人邮箱与 WhatsApp 号码
+
+---
+
 ## v1.4 — 切换表单后端为免费 FormSubmit 并对接 Cloudflare 转发 (2026-12-07)
 - **替换表单通道**：将首页与指南页表单从旧 Web3Forms 切换为免费不限次数的 **FormSubmit**（`https://formsubmit.co/ajax/info@chinaelectricguide.com`），配合 Cloudflare Email Routing 自动转发至 `wzz0513@gmail.com`
 - **保留零曝光安全**：网页中不出现站长个人 Gmail 和 WhatsApp 号码，并内置 `_honey` 蜜罐防垃圾机制与表格化邮件模板（`_template=table`）
