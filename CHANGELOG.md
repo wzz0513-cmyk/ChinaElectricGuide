@@ -4,6 +4,13 @@
 
 ---
 
+## v1.9 — 新增乐清出货前验货（PSI）指南及三篇指南三角内链闭环 (2026-12-11)
+- **新增深度指南页**：发布 `/guides/yueqing-pre-shipment-inspection/`（《Pre-Shipment Inspection (PSI) in Yueqing: Managing Defect Rates, Spare Hardware & Contract Standards》），包含目录导览、PSI 决策矩阵表、PO 合同三条护城河及直连自有 Cloudflare Worker 的验货预约表单（并修正原文第二段 `运行中` 笔误为 `Working`）
+- **新增定制工业配图**：生成并引入 `assets/yueqing-psi-inspection-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现抽箱外贸纸箱、游标卡尺与透明备用五金配件包）
+- **三篇指南三角内链闭环**：首页 `02 / Field Guides` 升级为桌面三列卡片并排展示；3 篇指南底部均升级为双卡片 `Related Field Guides` 互相推荐矩阵，并同步更新 `sitemap.xml` 至 4 个正式 URL
+
+---
+
 ## v1.8 — 新增 PVC 线槽采购指南、定制配图及全站文章内链闭环 (2026-12-11)
 - **新增深度指南页**：发布 `/guides/pvc-cable-trunking/`（《Sourcing PVC Cable Trunking from China: Batch Consistency, Freight Math & Real-World QC》），包含目录导览、对比策略表、3 步出货前核验清单及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/pvc-cable-trunking-guide.jpg`（与官网和 ABS 指南保持一致的复古羊皮纸网格 + 深蓝边框工业风插图）
