@@ -4,6 +4,13 @@
 
 ---
 
+## v1.8 — 新增 PVC 线槽采购指南、定制配图及全站文章内链闭环 (2026-12-11)
+- **新增深度指南页**：发布 `/guides/pvc-cable-trunking/`（《Sourcing PVC Cable Trunking from China: Batch Consistency, Freight Math & Real-World QC》），包含目录导览、对比策略表、3 步出货前核验清单及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/pvc-cable-trunking-guide.jpg`（与官网和 ABS 指南保持一致的复古羊皮纸网格 + 深蓝边框工业风插图）
+- **首页升级与内链闭环**：首页 `02 / Field Guides` 升级为双列卡片展示；在 ABS 防水盒指南与 PVC 线槽指南两篇文章底部双向补齐 `Related Field Guides` 互相推荐内链模块，并同步更新 `sitemap.xml` 与 `Article` / `BreadcrumbList` 结构化数据
+
+---
+
 ## v1.7 — 精简首页结构，移除 02 产品重点区块 (2026-12-07)
 - **移除产品重点区块**：按用户需求完整删除首页 `02 / Product Focus` 区块，保留其余全部内容模块
 - **排版与导航顺延**：将 `Field Guides` 专栏顺延为 `02 / Field Guides` 并切换暖灰底色（`section-alt`），保持首页交替视觉节奏；同步清理首页与指南页顶部导航、移动端抽屉、Hero 副按钮和页脚中的 `#products` 旧锚点链接
