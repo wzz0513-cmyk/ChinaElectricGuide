@@ -2071,15 +2071,18 @@ textarea.field-control {
 @media (min-width: 768px) {
   .guides-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+    gap: 36px;
   }
 }
 
-@media (min-width: 1120px) {
-  .guides-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-  }
+.prose a:not(.related-card):not(.link-underline):not(.btn-submit) {
+  color: var(--copper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose a:not(.related-card):not(.link-underline):not(.btn-submit):hover {
+  color: var(--navy);
 }
 
 /* Related Guides Cross-Link Block on Article Pages */

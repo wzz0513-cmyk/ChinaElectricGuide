@@ -4,6 +4,13 @@
 
 ---
 
+## v1.10 — 新增防水箱四大材质对比选型指南与 2×2 四篇互链矩阵 (2026-12-11)
+- **新增深度指南页**：发布 `/guides/enclosure-materials-comparison/`（《Metal vs. Aluminum vs. Plastic Waterproof Enclosures: A Yueqing Sourcing Guide》），含目录导览、四大材质对比矩阵、正文内链（联动 ABS 指南与 PSI 指南）及直连自有 Cloudflare Worker 的选型询盘表单（并修正原文第二段 `运行中` 笔误为 `Working`）
+- **新增定制工业配图**：生成并引入 `assets/enclosure-materials-comparison-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，同框展示喷塑冷轧钢、拉丝不锈钢、压铸铝与 ABS+透明 PC 盖四种防水箱）
+- **2×2 对称排版与全站四篇互链**：首页 `02 / Field Guides` 调整为对称 2×2 四篇矩阵展示；四篇指南全部打通双向推荐与底部快捷链接，并更新 `sitemap.xml` 至 5 个正式 URL
+
+---
+
 ## v1.9 — 新增乐清出货前验货（PSI）指南及三篇指南三角内链闭环 (2026-12-11)
 - **新增深度指南页**：发布 `/guides/yueqing-pre-shipment-inspection/`（《Pre-Shipment Inspection (PSI) in Yueqing: Managing Defect Rates, Spare Hardware & Contract Standards》），包含目录导览、PSI 决策矩阵表、PO 合同三条护城河及直连自有 Cloudflare Worker 的验货预约表单（并修正原文第二段 `运行中` 笔误为 `Working`）
 - **新增定制工业配图**：生成并引入 `assets/yueqing-psi-inspection-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现抽箱外贸纸箱、游标卡尺与透明备用五金配件包）
