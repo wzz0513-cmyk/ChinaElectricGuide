@@ -4,6 +4,13 @@
 
 ---
 
+## v1.11 — 新增塑料配电箱采购与品控指南页及专属配图 (2026-12-23)
+- **新增深度指南页**：发布 `/guides/plastic-distribution-boxes/`（《Sourcing Plastic Distribution Boxes in Yueqing, China: DIN-Rail Specs, Flame Ratings & QC》），涵盖 ABS vs. 阻燃 PC/ABS 材质与灼热丝等级对比、明装/暗装结构隐患、DIN 导轨与铜排五金核验、6 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/plastic-distribution-boxes-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 12 回路塑料配电箱内部 35mm DIN 导轨、黄铜 N/PE 排、PU 发泡密封圈与透明 PC 翻盖）
+- **首页入口与全站 SEO 同步**：首页 `02 / Field Guides` 新增 Guide 05 卡片入口，更新 `sitemap.xml` 至 6 个正式 URL 及最新 `<lastmod>`，并将本地草稿目录 `_drafts/` 加入 `.gitignore`
+
+---
+
 ## v1.10 — 新增防水箱四大材质对比选型指南与 2×2 四篇互链矩阵 (2026-12-11)
 - **新增深度指南页**：发布 `/guides/enclosure-materials-comparison/`（《Metal vs. Aluminum vs. Plastic Waterproof Enclosures: A Yueqing Sourcing Guide》），含目录导览、四大材质对比矩阵、正文内链（联动 ABS 指南与 PSI 指南）及直连自有 Cloudflare Worker 的选型询盘表单（并修正原文第二段 `运行中` 笔误为 `Working`）
 - **新增定制工业配图**：生成并引入 `assets/enclosure-materials-comparison-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，同框展示喷塑冷轧钢、拉丝不锈钢、压铸铝与 ABS+透明 PC 盖四种防水箱）
