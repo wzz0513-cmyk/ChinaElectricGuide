@@ -4,6 +4,13 @@
 
 ---
 
+## v1.12 — 新增 IP68 防水电缆接头采购与品控指南页及专属配图 (2026-12-24)
+- **新增深度指南页**：发布 `/guides/ip68-waterproof-cable-glands/`（《Sourcing IP68 Waterproof Cable Glands in Yueqing, China: Nylon PA66 vs. Brass, Thread Standards & QC》），涵盖原生 PA66 尼龙 vs. 回收料 vs. 镀镍黄铜对比、EPDM/NBR 密封圈与垫片核验、Metric（M）/PG/NPT 螺纹规范、5 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/ip68-waterproof-cable-glands-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 PA66 尼龙防水接头爆炸结构与镀镍黄铜防水接头细节）
+- **首页入口与全站 SEO 同步**：首页 `02 / Field Guides` 新增 Guide 06 卡片入口，补齐塑料配电箱指南页互链，并更新 `sitemap.xml` 至 7 个正式 URL 及最新 `<lastmod>`
+
+---
+
 ## v1.11 — 新增塑料配电箱采购与品控指南页及专属配图 (2026-12-23)
 - **新增深度指南页**：发布 `/guides/plastic-distribution-boxes/`（《Sourcing Plastic Distribution Boxes in Yueqing, China: DIN-Rail Specs, Flame Ratings & QC》），涵盖 ABS vs. 阻燃 PC/ABS 材质与灼热丝等级对比、明装/暗装结构隐患、DIN 导轨与铜排五金核验、6 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/plastic-distribution-boxes-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 12 回路塑料配电箱内部 35mm DIN 导轨、黄铜 N/PE 排、PU 发泡密封圈与透明 PC 翻盖）
