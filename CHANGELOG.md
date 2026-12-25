@@ -4,6 +4,13 @@
 
 ---
 
+## v1.13 — 新增 IEC 60309 工业防水插头插座采购与品控指南页及专属配图 (2026-12-25)
+- **新增深度指南页**：发布 `/guides/iec-60309-industrial-plugs-sockets/`（《Sourcing IEC 60309 Industrial Plugs & Sockets in Yueqing, China: Pin Alloys, IP67 Seals & QC》），涵盖 PA66 vs. PP 壳体与接触件耐热对比、HPb59-1 黄铜插针与插套弹簧圈核验、IP44 vs. IP67 密封结构、IEC 60309-2 时钟位编码、6 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/iec-60309-industrial-plugs-sockets-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 32A 400V IP67 工业防水插头与带翻盖法兰插座的黄铜插针、卡口 O 型密封圈与尾部压紧防水接头）
+- **首页入口与全站 SEO 同步**：首页 `02 / Field Guides` 新增 Guide 07 卡片入口，补齐 Guide 06（IP68 防水电缆接头指南）底部互链，并更新 `sitemap.xml` 至 8 个正式 URL 及最新 `<lastmod>`
+
+---
+
 ## v1.12 — 新增 IP68 防水电缆接头采购与品控指南页及专属配图 (2026-12-24)
 - **新增深度指南页**：发布 `/guides/ip68-waterproof-cable-glands/`（《Sourcing IP68 Waterproof Cable Glands in Yueqing, China: Nylon PA66 vs. Brass, Thread Standards & QC》），涵盖原生 PA66 尼龙 vs. 回收料 vs. 镀镍黄铜对比、EPDM/NBR 密封圈与垫片核验、Metric（M）/PG/NPT 螺纹规范、5 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/ip68-waterproof-cable-glands-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 PA66 尼龙防水接头爆炸结构与镀镍黄铜防水接头细节）
