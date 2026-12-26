@@ -1,0 +1,44 @@
+# China Electric Sourcing Guide
+
+> Independent, buyer-side electrical sourcing, supplier verification, and on-site pre-shipment quality control (QC) based in Yueqing, Wenzhou, Zhejiang — China's low-voltage electrical manufacturing capital.
+
+China Electric Sourcing Guide helps international B2B importers, electrical distributors, panel builders, and OEM buyers source directly from vetted factories in Yueqing and Zhejiang without trading-company markups or factory-side conflicts of interest.
+
+## Core Positioning & Site Sections
+
+- **Location**: Yueqing, Wenzhou, Zhejiang, China
+- **Focus Categories**: Plastic MCB distribution boxes, outdoor ABS/PC waterproof enclosures, metal & die-cast aluminum enclosures, slotted/solid PVC cable trunking, IP68 waterproof cable glands, IEC 60309 (CEE) industrial plugs & sockets, and DIN-rail terminal blocks.
+- **Buyer-Side Model**: Strictly independent of factories; transparent factory quotes, on-site facility verification, sample consolidation, and AQL pre-shipment inspection (PSI) with timestamped photo and video reports.
+- **Homepage**: https://chinaelectricguide.com/
+- **All Field Guides by Category**: https://chinaelectricguide.com/guides/
+- **Sourcing Approach**: https://chinaelectricguide.com/#approach
+- **Fieldwork & QC Process**: https://chinaelectricguide.com/#fieldwork
+- **Working Method**: https://chinaelectricguide.com/#method
+- **About the Specialist (John Wang)**: https://chinaelectricguide.com/#profile
+- **Frequently Asked Questions**: https://chinaelectricguide.com/#faq
+- **Start a Conversation / Submit Inquiry**: https://chinaelectricguide.com/#contact
+
+## Field Guides (Technical Sourcing & QC Playbooks)
+
+### Enclosures & Boxes
+- [Sourcing Plastic Distribution Boxes in Yueqing, China: DIN-Rail Specs, Flame Ratings & QC](https://chinaelectricguide.com/guides/plastic-distribution-boxes/): Technical buyer's guide comparing ABS vs. flame-retardant PC/ABS housings, glow-wire ratings (650°C/850°C), flush vs. surface-mount tolerances, 35mm DIN-rail & brass N/PE terminal bar checks, and a 6-point pre-shipment QC checklist.
+- [Sourcing Outdoor ABS Waterproof Enclosures from China: 6 Insider Pitfalls Buyers Miss](https://chinaelectricguide.com/guides/abs-waterproof-enclosures/): Factory-floor breakdown of how to spot fake IP65/IP67 claims, PU poured-in-place foam gaskets vs. glued strips, UV yellowing, condensation drainage, weak mounting lugs, and cable gland leaks.
+- [Metal vs. Aluminum vs. Plastic Waterproof Enclosures: A Yueqing Sourcing Guide](https://chinaelectricguide.com/guides/enclosure-materials-comparison/): Side-by-side comparison of powder-coated sheet steel, 304/316 stainless steel, die-cast aluminum, and ABS/PC plastic waterproof enclosures, including common Yueqing factory shortcuts (thinned gauge, grade swaps, casting porosity) and QC verification methods.
+
+### Cable Management
+- [Sourcing PVC Cable Trunking from China: Batch Consistency, Freight Math & Real-World QC](https://chinaelectricguide.com/guides/pvc-cable-trunking/): Practical sourcing guide covering extrusion batch consistency, calcium carbonate filler ratios, CBM sea-freight economics, snap-on lid functional fit, and blind bulk burn tests.
+
+### Accessories
+- [Sourcing IEC 60309 Industrial Plugs & Sockets in Yueqing, China: Pin Alloys, IP67 Seals & QC](https://chinaelectricguide.com/guides/iec-60309-industrial-plugs-sockets/): Buyer-side guide to verifying virgin PA66 vs. PP housings, HPb59-1 brass pin and sleeve tension rings, IP44 vs. IP67 bayonet seals, clock-position keying, and cross-brand mating before shipment.
+- [Sourcing IP68 Waterproof Cable Glands in Yueqing, China: Nylon PA66 vs. Brass, Thread Standards & QC](https://chinaelectricguide.com/guides/ip68-waterproof-cable-glands/): Technical checklist for distinguishing virgin PA66 clamping claws from brittle recycled blends, matching EPDM vs. NBR seals to site conditions, and preventing M/PG/NPT thread mismatches.
+
+### Electronics & Components
+- [Sourcing DIN-Rail Terminal Blocks in Yueqing, China: Clamp Metallurgy, PA66 Insulation & QC](https://chinaelectricguide.com/guides/din-rail-terminal-blocks/): Engineering guide to verifying tin-plated electrolytic copper conductor bars, hardened steel clamping yokes, virgin UL94 V-0 PA66 housings, screw vs. push-in mechanisms, and 10-pole jumper pitch alignment.
+
+### Sourcing & QC
+- [Pre-Shipment Inspection (PSI) in Yueqing: Managing Defect Rates, Spare Hardware & Contract Standards](https://chinaelectricguide.com/guides/yueqing-pre-shipment-inspection/): Operational playbook for managing bulk defect rates, AQL carton sampling, spare mounting hardware kits, and three enforceable PO quality clauses before paying factory balances.
+
+## Machine-Readable Endpoints
+
+- **XML Sitemap**: https://chinaelectricguide.com/sitemap.xml
+- **Robots Policy**: https://chinaelectricguide.com/robots.txt

@@ -4,6 +4,13 @@
 
 ---
 
+## v1.18 — 补齐 GEO/SEO 技术配置：新增 `llms.txt`、显式放行 AI 爬虫并增强结构化数据 (2026-12-27)
+- **新增 GEO 索引文件 `llms.txt`**：按 `llmstxt.org` 规范在根目录创建 `llms.txt`，以精炼 Markdown 清晰声明乐清买方侧电气采购与质检定位、`/guides/` 分类目录、核心板块入口及全部 8 篇深度指南摘要链接，方便 ChatGPT、Claude、Perplexity、Gemini 等 AI 搜索引擎精准抓取与引用
+- **升级 `robots.txt` 爬虫策略**：在保留 `User-agent: *` 放行的基础上，显式声明放行 `Googlebot`、`Bingbot`、`GPTBot`、`OAI-SearchBot`、`ChatGPT-User`、`ClaudeBot`、`Claude-Web`、`PerplexityBot`、`Google-Extended` 与 `Applebot-Extended`
+- **增强首页 JSON-LD 结构化数据**：将首页实体升级为 `["Organization", "ProfessionalService"]`，补充 `@id` 关联、`knowsAbout` 专业领域标签及指向 `#contact` 表单的 `contactPoint`（保持零暴露个人邮箱/WhatsApp）
+
+---
+
 ## v1.17 — 全站接入 Cloudflare 轻量流量统计与 Microsoft Clarity 埋点 (2026-12-27)
 - **接入自建 Cloudflare Worker + D1 轻量流量统计**：全站 11 个 HTML 页面（首页、`/guides/` 目录页、8 篇指南页与 `404.html`）统一引入无 Cookie、免广告拦截的 `https://chinaelectric-analytics.wzz0513-cab.workers.dev/t.js` 脚本，采集实时在线、PV/UV、停留时长、热门页、来源及边缘国家分布
 - **接入 Microsoft Clarity 体验健康度埋点**：同步在全站 `<head>` 嵌入 Clarity 追踪脚本（Project ID: `zs78l7p6hz`），开启会话录屏、滚动深度、愤怒点击/无效点击/快速返回分析

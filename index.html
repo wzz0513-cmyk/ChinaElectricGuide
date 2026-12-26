@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v1.17 (全站接入 Cloudflare 轻量流量统计与 Microsoft Clarity 埋点) | Updated: 2026-12-27 -->
+<!-- Version: v1.18 (新增 llms.txt、robots.txt 显式放行主流 AI 爬虫并增强首页 Organization 结构化数据) | Updated: 2026-12-27 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -34,21 +34,26 @@
   <!-- Production Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Structured Data (JSON-LD for Google B2B Discovery & FAQ Rich Results) -->
+  <!-- Structured Data (JSON-LD for Google B2B Discovery, GEO & FAQ Rich Results) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "China Electric Sourcing Guide",
-        "url": "https://chinaelectricguide.com/"
-      },
-      {
-        "@type": "ProfessionalService",
+        "@id": "https://chinaelectricguide.com/#website",
         "name": "China Electric Sourcing Guide",
         "url": "https://chinaelectricguide.com/",
-        "description": "Independent buyer-side Yueqing electrical sourcing, supplier verification, and on-site quality control for plastic distribution boxes, ABS waterproof enclosures, and PVC cable trunking.",
+        "publisher": {
+          "@id": "https://chinaelectricguide.com/#organization"
+        }
+      },
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://chinaelectricguide.com/#organization",
+        "name": "China Electric Sourcing Guide",
+        "url": "https://chinaelectricguide.com/",
+        "description": "Independent buyer-side Yueqing electrical sourcing, supplier verification, and on-site quality control for plastic distribution boxes, waterproof enclosures, cable trunking, cable glands, IEC 60309 plugs, and DIN-rail terminal blocks.",
         "founder": {
           "@type": "Person",
           "name": "John Wang",
@@ -60,11 +65,31 @@
           "addressRegion": "Zhejiang",
           "addressCountry": "CN"
         },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "url": "https://chinaelectricguide.com/#contact",
+          "availableLanguage": ["English", "Chinese"]
+        },
         "areaServed": "Worldwide",
+        "knowsAbout": [
+          "Yueqing Low-Voltage Electrical Supply Chain",
+          "Plastic MCB Distribution Boxes",
+          "Outdoor ABS and PC Waterproof Enclosures",
+          "Metal and Die-Cast Aluminum Electrical Enclosures",
+          "PVC Cable Trunking",
+          "IP68 Waterproof Cable Glands",
+          "IEC 60309 Industrial Plugs and Sockets",
+          "DIN-Rail Terminal Blocks",
+          "Pre-Shipment Inspection (PSI) and Factory Audits"
+        ],
         "serviceType": [
           "Yueqing Electrical Sourcing",
+          "Plastic Distribution Boxes Sourcing",
           "ABS Waterproof Enclosures Sourcing",
           "PVC Cable Trunking Sourcing",
+          "IP68 Cable Glands & IEC 60309 Sourcing",
+          "DIN-Rail Terminal Blocks Sourcing",
           "Supplier Verification & Factory Audits",
           "On-Site Quality Control Inspection"
         ]
