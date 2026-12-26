@@ -4,6 +4,13 @@
 
 ---
 
+## v1.17 — 全站接入 Cloudflare 轻量流量统计与 Microsoft Clarity 埋点 (2026-12-27)
+- **接入自建 Cloudflare Worker + D1 轻量流量统计**：全站 11 个 HTML 页面（首页、`/guides/` 目录页、8 篇指南页与 `404.html`）统一引入无 Cookie、免广告拦截的 `https://chinaelectric-analytics.wzz0513-cab.workers.dev/t.js` 脚本，采集实时在线、PV/UV、停留时长、热门页、来源及边缘国家分布
+- **接入 Microsoft Clarity 体验健康度埋点**：同步在全站 `<head>` 嵌入 Clarity 追踪脚本（Project ID: `zs78l7p6hz`），开启会话录屏、滚动深度、愤怒点击/无效点击/快速返回分析
+- **SEO 同步**：更新 `sitemap.xml` 中全站页面 `<lastmod>` 为 `2026-12-27`
+
+---
+
 ## v1.16 — 恢复首页与 /guides 分类目录页文章卡片缩略图 (2026-12-26)
 - **补全文章缩略图元数据**：在 `guides-data.js` 与 `_drafts/*.md` 中为全部 8 篇指南关联对应 `assets/*.jpg` 缩略图路径及无障碍 `imageAlt` 文本
 - **恢复图文卡片排版**：首页紧凑双列精选卡片与 `/guides/` 分类目录卡片顶部均恢复固定 `16:9` 宽高比（`object-fit: cover`）缩略图与轻缩放悬停动效，完整保留「最新 2 篇 + 热门 2–4 篇自动去重补齐」与分类实时筛选逻辑
