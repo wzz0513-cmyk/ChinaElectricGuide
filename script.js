@@ -226,7 +226,7 @@
     return selected;
   };
 
-  const renderGuideCardHtml = (item, showBadge) => {
+  const renderGuideCardHtml = (item, showBadge, assetPrefix) => {
     let badgeHtml = '';
     if (showBadge && item.highlightTag === 'Latest') {
       badgeHtml = '<span class="guide-badge guide-badge-latest">Latest</span>';
@@ -234,26 +234,44 @@
       badgeHtml = '<span class="guide-badge guide-badge-popular">Most Read</span>';
     }
 
+    const prefix = assetPrefix || '';
+    const mediaHtml = item.image
+      ? `
+        <a href="${escapeHtml(item.url)}" class="guide-compact-media" aria-label="Read ${escapeHtml(
+          item.title
+        )}">
+          <img
+            src="${escapeHtml(prefix + item.image)}"
+            alt="${escapeHtml(item.imageAlt || item.title)}"
+            loading="lazy"
+          >
+        </a>
+      `
+      : '';
+
     return `
       <article class="guide-compact-card">
-        <div class="guide-compact-top">
-          <div class="guide-compact-tags">
-            ${badgeHtml}
-            <span class="guide-category-pill">${escapeHtml(item.category)}</span>
-          </div>
-          <time class="guide-compact-date" datetime="${escapeHtml(item.pubDate)}">${escapeHtml(
+        ${mediaHtml}
+        <div class="guide-compact-body">
+          <div class="guide-compact-top">
+            <div class="guide-compact-tags">
+              ${badgeHtml}
+              <span class="guide-category-pill">${escapeHtml(item.category)}</span>
+            </div>
+            <time class="guide-compact-date" datetime="${escapeHtml(item.pubDate)}">${escapeHtml(
       formatPubDate(item.pubDate)
     )}</time>
-        </div>
-        <h3 class="guide-compact-title">
-          <a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>
-        </h3>
-        <p class="guide-compact-summary">${escapeHtml(item.summary)}</p>
-        <div class="guide-compact-foot">
-          <a href="${escapeHtml(item.url)}" class="link-underline">
-            <span>Read guide</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          </div>
+          <h3 class="guide-compact-title">
+            <a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>
+          </h3>
+          <p class="guide-compact-summary">${escapeHtml(item.summary)}</p>
+          <div class="guide-compact-foot">
+            <a href="${escapeHtml(item.url)}" class="link-underline">
+              <span>Read guide</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </article>
     `;
@@ -262,9 +280,10 @@
   // Homepage featured guides mount
   const homeGuidesMount = document.getElementById('home-guides-grid');
   if (homeGuidesMount && guidesData.length) {
+    const assetPrefix = homeGuidesMount.getAttribute('data-asset-prefix') || '';
     const featured = selectHomepageGuides(guidesData);
     homeGuidesMount.innerHTML = featured
-      .map((item) => renderGuideCardHtml(item, true))
+      .map((item) => renderGuideCardHtml(item, true, assetPrefix))
       .join('');
   }
 
@@ -274,6 +293,7 @@
   const filterCountEl = document.getElementById('guides-filter-count');
 
   if (dirGuidesMount && filterBar && guidesData.length) {
+    const assetPrefix = dirGuidesMount.getAttribute('data-asset-prefix') || '../';
     const allSorted = sortGuidesByDateDesc(guidesData);
     const tabs = ['All', ...guidesCategories];
 
@@ -315,7 +335,7 @@
         `;
       } else {
         dirGuidesMount.innerHTML = filtered
-          .map((item) => renderGuideCardHtml(item, false))
+          .map((item) => renderGuideCardHtml(item, false, assetPrefix))
           .join('');
       }
 

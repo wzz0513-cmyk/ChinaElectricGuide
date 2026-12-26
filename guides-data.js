@@ -16,6 +16,8 @@
      - category: one of the 5 enum values above
      - views:    numeric weight for "Most Read" ranking (default: 0)
      - summary:  1-sentence concise summary
+     - image:    relative path to thumbnail under assets/
+     - imageAlt: accessible alt text for thumbnail
      - readTime: optional reading time label
    ========================================================================== */
 
@@ -40,6 +42,9 @@
       views: 0,
       summary:
         'Verify tin-plated copper conductor bars, hardened steel clamping yokes, virgin UL94 V-0 PA66 housings, and 10-pole jumper alignment before shipment.',
+      image: 'assets/din-rail-terminal-blocks-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of 35mm DIN-rail terminal blocks showing PA66 grey, blue, and PE housings, jumper bridge, tin-plated copper conductor bar, and steel clamping yoke',
       readTime: '6 Min Read',
     },
     {
@@ -51,6 +56,9 @@
       views: 0,
       summary:
         'Verify virgin PA66 vs. PP housings, HPb59-1 brass pin and sleeve tension rings, IP44 vs. IP67 bayonet seals, and cross-brand mating before shipment.',
+      image: 'assets/iec-60309-industrial-plugs-sockets-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of an IEC 60309 32A IP67 industrial waterproof plug and flanged socket showing brass contact pins, bayonet O-ring seal, and compression cable gland',
       readTime: '6 Min Read',
     },
     {
@@ -62,6 +70,9 @@
       views: 0,
       summary:
         'Verify virgin PA66 clamping claws over recycled blends, match EPDM vs. NBR seals to your environment, and prevent M/PG/NPT thread mismatches.',
+      image: 'assets/ip68-waterproof-cable-glands-guide.jpg',
+      imageAlt:
+        'Exploded isometric technical illustration of nylon PA66 and nickel-plated brass IP68 waterproof cable glands showing clamping claws, EPDM rubber seal, metric threads, and locknut',
       readTime: '5 Min Read',
     },
     {
@@ -73,6 +84,9 @@
       views: 0,
       summary:
         'Spot ABS vs. PC-ABS flame-retardancy gaps, specify polycarbonate flip doors over brittle PS, and verify DIN-rail and brass bar specs.',
+      image: 'assets/plastic-distribution-boxes-guide.jpg',
+      imageAlt:
+        'Open 12-way plastic MCB distribution box showing smoked polycarbonate flip door, 35mm DIN rail, brass terminal bars, and waterproof PU gasket',
       readTime: '5 Min Read',
     },
     {
@@ -84,6 +98,9 @@
       views: 0,
       summary:
         'Match powder-coated steel, 304/316 stainless, die-cast aluminum, and UV-stabilized ABS/PC to your site while catching gauge and grade swaps.',
+      image: 'assets/enclosure-materials-comparison-guide.jpg',
+      imageAlt:
+        'Side-by-side comparison of sheet steel, stainless steel, die-cast aluminum, and ABS/PC waterproof enclosures',
       readTime: '6 Min Read',
     },
     {
@@ -95,6 +112,9 @@
       views: 0,
       summary:
         'Align QC sampling math to order volume, add a spare hardware buffer to stop disputes, and lock three acceptance rules into your PO.',
+      image: 'assets/yueqing-psi-inspection-guide.jpg',
+      imageAlt:
+        'Pre-shipment inspection setup showing export carton of electrical enclosures, vernier caliper, and spare hardware kit',
       readTime: '5 Min Read',
     },
     {
@@ -106,6 +126,9 @@
       views: 0,
       summary:
         'Balance single-lot extrusion uniformity against CBM ocean freight math and verify flame retardancy with a warehouse blind-pull burn test.',
+      image: 'assets/pvc-cable-trunking-guide.jpg',
+      imageAlt:
+        'Cutaway of slotted industrial PVC cable trunking showing wire slots, snap-on lid, and mounting holes',
       readTime: '5 Min Read',
     },
     {
@@ -117,6 +140,9 @@
       views: 0,
       summary:
         'Avoid IP67 seal failures, PCB condensation, and thinned mounting lugs using a three-step Golden Sample and PO defect-clause protocol.',
+      image: 'assets/abs-enclosure-seal-guide.jpg',
+      imageAlt:
+        'Cross-section of an outdoor ABS waterproof enclosure tongue-and-groove seal and PU gasket',
       readTime: '6 Min Read',
     },
   ];
@@ -138,6 +164,8 @@
       category,
       views,
       summary: item.summary || '',
+      image: item.image || '',
+      imageAlt: item.imageAlt || item.title,
       readTime: item.readTime || '',
     };
   });

@@ -4,6 +4,12 @@
 
 ---
 
+## v1.16 — 恢复首页与 /guides 分类目录页文章卡片缩略图 (2026-12-26)
+- **补全文章缩略图元数据**：在 `guides-data.js` 与 `_drafts/*.md` 中为全部 8 篇指南关联对应 `assets/*.jpg` 缩略图路径及无障碍 `imageAlt` 文本
+- **恢复图文卡片排版**：首页紧凑双列精选卡片与 `/guides/` 分类目录卡片顶部均恢复固定 `16:9` 宽高比（`object-fit: cover`）缩略图与轻缩放悬停动效，完整保留「最新 2 篇 + 热门 2–4 篇自动去重补齐」与分类实时筛选逻辑
+
+---
+
 ## v1.15 — 优化首页文章精选展示逻辑与新增 /guides 分类目录页 (2026-12-26)
 - **统一文章元数据（`guides-data.js` 与草稿 Frontmatter）**：为全站 8 篇英文指南统一结构化元数据字段（`pubDate`、`category` 严格 5 分类枚举、`views` 默认 0、`summary` 一句话摘要），并同步补全 `_drafts/*.md` Frontmatter
 - **改造首页文章展示区（`index.html`）**：改为紧凑双列卡片网格并接入自动去重筛选逻辑（最新 2 篇标记 `Latest` + 剩余文章中 `views > 0` 按点击量倒序取 2–4 篇标记 `Most Read` + 数量不足时按 `pubDate` 倒序自动补齐至 4 篇无重复），底部新增 `Explore all guides by category →` 按钮直达 `/guides/`
