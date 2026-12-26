@@ -4,6 +4,13 @@
 
 ---
 
+## v1.14 — 新增 DIN 导轨接线端子采购与品控指南页及专属配图 (2026-12-26)
+- **新增深度指南页**：发布 `/guides/din-rail-terminal-blocks/`（《Sourcing DIN-Rail Terminal Blocks in Yueqing, China: Clamp Metallurgy, PA66 Insulation & QC》），涵盖镀锡电解铜导流条 vs. 黄铜/镀锌铁压线框对比、原生 UL94 V-0 PA66 vs. 回收尼龙识别、螺钉/弹簧/直插式工艺差异、10 极桥接件间距兼容、6 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/din-rail-terminal-blocks-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm 钢质 DIN 导轨上的灰/蓝/黄绿 PA66 接线端子、桥接件与内部铜导流条/钢压线框剖视细节）
+- **首页入口与全站 SEO 同步**：首页 `02 / Field Guides` 新增 Guide 08 卡片入口，补齐 Guide 07（IEC 60309 工业插头插座指南）底部互链，并更新 `sitemap.xml` 至 9 个正式 URL 及最新 `<lastmod>`
+
+---
+
 ## v1.13 — 新增 IEC 60309 工业防水插头插座采购与品控指南页及专属配图 (2026-12-25)
 - **新增深度指南页**：发布 `/guides/iec-60309-industrial-plugs-sockets/`（《Sourcing IEC 60309 Industrial Plugs & Sockets in Yueqing, China: Pin Alloys, IP67 Seals & QC》），涵盖 PA66 vs. PP 壳体与接触件耐热对比、HPb59-1 黄铜插针与插套弹簧圈核验、IP44 vs. IP67 密封结构、IEC 60309-2 时钟位编码、6 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/iec-60309-industrial-plugs-sockets-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 32A 400V IP67 工业防水插头与带翻盖法兰插座的黄铜插针、卡口 O 型密封圈与尾部压紧防水接头）
