@@ -4,6 +4,14 @@
 
 ---
 
+## v1.15 — 优化首页文章精选展示逻辑与新增 /guides 分类目录页 (2026-12-26)
+- **统一文章元数据（`guides-data.js` 与草稿 Frontmatter）**：为全站 8 篇英文指南统一结构化元数据字段（`pubDate`、`category` 严格 5 分类枚举、`views` 默认 0、`summary` 一句话摘要），并同步补全 `_drafts/*.md` Frontmatter
+- **改造首页文章展示区（`index.html`）**：改为紧凑双列卡片网格并接入自动去重筛选逻辑（最新 2 篇标记 `Latest` + 剩余文章中 `views > 0` 按点击量倒序取 2–4 篇标记 `Most Read` + 数量不足时按 `pubDate` 倒序自动补齐至 4 篇无重复），底部新增 `Explore all guides by category →` 按钮直达 `/guides/`
+- **新建独立分类目录页（`/guides/index.html`）**：按发布时间倒序展示全站英文指南，顶部支持 `All`、`Enclosures & Boxes`、`Cable Management`、`Accessories`、`Sourcing & QC`、`Electronics & Components` 前端实时筛选与空分类 `Coming soon` 友好提示
+- **全站导航与 SEO 同步**：首页、目录页及 8 篇指南页顶部导航（桌面端与移动端）、面包屑和页脚均统一加入 `Guides` 链接指向 `/guides/`，并更新 `sitemap.xml` 至 10 个正式 URL
+
+---
+
 ## v1.14 — 新增 DIN 导轨接线端子采购与品控指南页及专属配图 (2026-12-26)
 - **新增深度指南页**：发布 `/guides/din-rail-terminal-blocks/`（《Sourcing DIN-Rail Terminal Blocks in Yueqing, China: Clamp Metallurgy, PA66 Insulation & QC》），涵盖镀锡电解铜导流条 vs. 黄铜/镀锌铁压线框对比、原生 UL94 V-0 PA66 vs. 回收尼龙识别、螺钉/弹簧/直插式工艺差异、10 极桥接件间距兼容、6 项出货前 QC 清单、RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/din-rail-terminal-blocks-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm 钢质 DIN 导轨上的灰/蓝/黄绿 PA66 接线端子、桥接件与内部铜导流条/钢压线框剖视细节）

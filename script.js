@@ -151,4 +151,211 @@
       }
     });
   }
+
+  // 8. Guides Metadata Rendering (Homepage Smart Selection & /guides/ Directory Filter)
+  const guidesData = Array.isArray(window.GUIDES_DATA) ? window.GUIDES_DATA : [];
+  const guidesCategories = Array.isArray(window.GUIDES_CATEGORIES)
+    ? window.GUIDES_CATEGORIES
+    : [];
+
+  const escapeHtml = (str) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const formatPubDate = (isoDate) => {
+    const parsed = Date.parse(`${isoDate}T00:00:00Z`);
+    if (Number.isNaN(parsed)) return isoDate || '';
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(parsed));
+  };
+
+  const sortGuidesByDateDesc = (list) =>
+    list
+      .map((item, idx) => ({ ...item, _idx: idx }))
+      .sort((a, b) => {
+        const diff = Date.parse(b.pubDate) - Date.parse(a.pubDate);
+        return diff !== 0 ? diff : a._idx - b._idx;
+      });
+
+  const selectHomepageGuides = (list) => {
+    const byDateDesc = sortGuidesByDateDesc(list);
+    const selected = [];
+    const usedSlugs = new Set();
+
+    // 1) Latest 2 articles by pubDate desc -> "Latest"
+    byDateDesc.slice(0, 2).forEach((item) => {
+      selected.push({ ...item, highlightTag: 'Latest' });
+      usedSlugs.add(item.slug);
+    });
+
+    // 2) From remaining articles, take up to 4 with views > 0 sorted by views desc -> "Most Read"
+    const popular = byDateDesc
+      .filter((item) => !usedSlugs.has(item.slug) && (item.views || 0) > 0)
+      .sort((a, b) => {
+        const viewDiff = (b.views || 0) - (a.views || 0);
+        if (viewDiff !== 0) return viewDiff;
+        const dateDiff = Date.parse(b.pubDate) - Date.parse(a.pubDate);
+        return dateDiff !== 0 ? dateDiff : a._idx - b._idx;
+      })
+      .slice(0, 4);
+
+    popular.forEach((item) => {
+      selected.push({ ...item, highlightTag: 'Most Read' });
+      usedSlugs.add(item.slug);
+    });
+
+    // 3) Backfill to 3-4 articles (target 4) by pubDate desc without duplicates
+    const minTarget = Math.min(4, byDateDesc.length);
+    if (selected.length < minTarget) {
+      for (const item of byDateDesc) {
+        if (selected.length >= minTarget) break;
+        if (usedSlugs.has(item.slug)) continue;
+        selected.push({ ...item, highlightTag: '' });
+        usedSlugs.add(item.slug);
+      }
+    }
+
+    return selected;
+  };
+
+  const renderGuideCardHtml = (item, showBadge) => {
+    let badgeHtml = '';
+    if (showBadge && item.highlightTag === 'Latest') {
+      badgeHtml = '<span class="guide-badge guide-badge-latest">Latest</span>';
+    } else if (showBadge && item.highlightTag === 'Most Read') {
+      badgeHtml = '<span class="guide-badge guide-badge-popular">Most Read</span>';
+    }
+
+    return `
+      <article class="guide-compact-card">
+        <div class="guide-compact-top">
+          <div class="guide-compact-tags">
+            ${badgeHtml}
+            <span class="guide-category-pill">${escapeHtml(item.category)}</span>
+          </div>
+          <time class="guide-compact-date" datetime="${escapeHtml(item.pubDate)}">${escapeHtml(
+      formatPubDate(item.pubDate)
+    )}</time>
+        </div>
+        <h3 class="guide-compact-title">
+          <a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>
+        </h3>
+        <p class="guide-compact-summary">${escapeHtml(item.summary)}</p>
+        <div class="guide-compact-foot">
+          <a href="${escapeHtml(item.url)}" class="link-underline">
+            <span>Read guide</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    `;
+  };
+
+  // Homepage featured guides mount
+  const homeGuidesMount = document.getElementById('home-guides-grid');
+  if (homeGuidesMount && guidesData.length) {
+    const featured = selectHomepageGuides(guidesData);
+    homeGuidesMount.innerHTML = featured
+      .map((item) => renderGuideCardHtml(item, true))
+      .join('');
+  }
+
+  // Directory page (/guides/) mount & category filtering
+  const dirGuidesMount = document.getElementById('directory-guides-grid');
+  const filterBar = document.getElementById('guides-filter-bar');
+  const filterCountEl = document.getElementById('guides-filter-count');
+
+  if (dirGuidesMount && filterBar && guidesData.length) {
+    const allSorted = sortGuidesByDateDesc(guidesData);
+    const tabs = ['All', ...guidesCategories];
+
+    const getInitialCategory = () => {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('category');
+      if (fromUrl && tabs.includes(fromUrl)) return fromUrl;
+      return 'All';
+    };
+
+    let activeCategory = getInitialCategory();
+
+    const renderDirectory = () => {
+      const filtered =
+        activeCategory === 'All'
+          ? allSorted
+          : allSorted.filter((item) => item.category === activeCategory);
+
+      if (filterCountEl) {
+        if (activeCategory === 'All') {
+          filterCountEl.textContent = `Showing all ${filtered.length} field guides`;
+        } else {
+          filterCountEl.textContent = `Showing ${filtered.length} guide${
+            filtered.length === 1 ? '' : 's'
+          } in ${activeCategory}`;
+        }
+      }
+
+      if (!filtered.length) {
+        dirGuidesMount.innerHTML = `
+          <div class="guides-empty-state">
+            <p class="guides-empty-title">Coming soon</p>
+            <p class="guides-empty-copy">
+              Field notes for <strong>${escapeHtml(
+                activeCategory
+              )}</strong> are currently being documented from Yueqing factories.
+            </p>
+          </div>
+        `;
+      } else {
+        dirGuidesMount.innerHTML = filtered
+          .map((item) => renderGuideCardHtml(item, false))
+          .join('');
+      }
+
+      filterBar.querySelectorAll('.guides-filter-tab').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-category') === activeCategory;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
+    };
+
+    filterBar.innerHTML = tabs
+      .map(
+        (cat) => `
+          <button
+            type="button"
+            class="guides-filter-tab${cat === activeCategory ? ' is-active' : ''}"
+            data-category="${escapeHtml(cat)}"
+            aria-pressed="${cat === activeCategory ? 'true' : 'false'}"
+          >${escapeHtml(cat)}</button>
+        `
+      )
+      .join('');
+
+    filterBar.addEventListener('click', (event) => {
+      const btn = event.target.closest('.guides-filter-tab');
+      if (!btn) return;
+      const nextCat = btn.getAttribute('data-category');
+      if (!nextCat || nextCat === activeCategory) return;
+      activeCategory = nextCat;
+
+      const url = new URL(window.location.href);
+      if (activeCategory === 'All') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', activeCategory);
+      }
+      window.history.replaceState({}, '', url.toString());
+      renderDirectory();
+    });
+
+    renderDirectory();
+  }
 })();
