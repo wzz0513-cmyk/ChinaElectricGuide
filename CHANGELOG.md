@@ -4,6 +4,13 @@
 
 ---
 
+## v1.19 — 新增 MCB 微型断路器与 RCCB 漏电断路器采购及品控指南页与专属配图 (2026-12-27)
+- **新增深度指南页**：发布 `/guides/mcb-rccb-circuit-breakers/`（《Sourcing MCBs & RCCBs in Yueqing, China: Contact Alloys, Breaking Capacity (6kA/10kA) & QC》），涵盖 AgSnO2/AgC 银合金触点 vs. 镀银铜铆钉识别、9–13 片灭弧栅片与真 6kA/10kA 分断能力核验、纯铜磁脱扣线圈 vs. 铜包铝（CCA）、Type A vs. Type AC 漏电互感器、PA66 V-0 壳体铆接公差、6 项出货前破坏性拆解与脱扣校准台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/mcb-rccb-circuit-breakers-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm 钢质 DIN 导轨上的 2P RCCB 与 1P MCB 汇流排组合，以及右侧 1P 6kA 断路器内部 11 片灭弧室、纯铜线圈、铜编织软连接与双金属片剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 9 篇指南）、Guide 08（DIN 导轨接线端子指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 11 个正式 URL）
+
+---
+
 ## v1.18 — 补齐 GEO/SEO 技术配置：新增 `llms.txt`、显式放行 AI 爬虫并增强结构化数据 (2026-12-27)
 - **新增 GEO 索引文件 `llms.txt`**：按 `llmstxt.org` 规范在根目录创建 `llms.txt`，以精炼 Markdown 清晰声明乐清买方侧电气采购与质检定位、`/guides/` 分类目录、核心板块入口及全部 8 篇深度指南摘要链接，方便 ChatGPT、Claude、Perplexity、Gemini 等 AI 搜索引擎精准抓取与引用
 - **升级 `robots.txt` 爬虫策略**：在保留 `User-agent: *` 放行的基础上，显式声明放行 `Googlebot`、`Bingbot`、`GPTBot`、`OAI-SearchBot`、`ChatGPT-User`、`ClaudeBot`、`Claude-Web`、`PerplexityBot`、`Google-Extended` 与 `Applebot-Extended`

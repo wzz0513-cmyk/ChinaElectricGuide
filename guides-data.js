@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'mcb-rccb-circuit-breakers',
+      title:
+        'Sourcing MCBs & RCCBs in Yueqing, China: Contact Alloys, Breaking Capacity (6kA/10kA) & QC',
+      pubDate: '2026-12-27',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Verify AgSnO2/AgC silver contacts, 9–13 plate arc chutes, pure copper coils, genuine 6kA/10kA breaking ratings, and unit weight tolerances before shipment.',
+      image: 'assets/mcb-rccb-circuit-breakers-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of 35mm DIN-rail RCCB and MCB circuit breakers with cutaway showing 11-plate de-ion arc chute, copper magnetic trip coil, braided copper shunt, and silver-alloy contacts',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'din-rail-terminal-blocks',
       title:
         'Sourcing DIN-Rail Terminal Blocks in Yueqing, China: Clamp Metallurgy, PA66 Insulation & QC',
