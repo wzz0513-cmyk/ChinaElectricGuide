@@ -4,6 +4,14 @@
 
 ---
 
+## v1.20 — 优化首页首屏蒙版对比度、副标题层次、主次按钮与移动端适配 (2026-12-28)
+- **增强首屏背景蒙版对比度**：加深 Hero 区域左侧文字区与上下边缘的深海军蓝渐变遮罩（桌面端保留右侧工程师蓝图细节，移动端采用全幅均匀深色遮罩），确保前景白色标题与副标题在任意屏幕亮度下清晰易读
+- **优化主标题与业务副标题层次**：放大 `.hero-title-sub` 字号至 `clamp(1.0625rem, 1.8vw, 1.35rem)` 并提高对比度，精炼英文文案自然突出 `Yueqing, Wenzhou`、`electrical sourcing`、`on-site QC inspection`、`plastic distribution boxes`、`ABS waterproof enclosures`、`PVC cable trunking`，让访客在 3 秒内看清核心业务价值
+- **强化主次 CTA 视觉区分**：主按钮（`Discuss Your Sourcing Project`）升级为高亮琥珀黄（`#FCD34D`）实心按钮配深海军蓝粗体文字及悬停上浮阴影动效；次按钮（`Field Guides`）升级为等高线框幽灵按钮，主次引导更清晰
+- **完善窄屏移动端适配**：优化移动端首屏标题字号下限、垂直间距、双按钮堆叠宽度及底部 4 个信任锚点（含双列平板断点下边框对齐）
+
+---
+
 ## v1.19 — 新增 MCB 微型断路器与 RCCB 漏电断路器采购及品控指南页与专属配图 (2026-12-27)
 - **新增深度指南页**：发布 `/guides/mcb-rccb-circuit-breakers/`（《Sourcing MCBs & RCCBs in Yueqing, China: Contact Alloys, Breaking Capacity (6kA/10kA) & QC》），涵盖 AgSnO2/AgC 银合金触点 vs. 镀银铜铆钉识别、9–13 片灭弧栅片与真 6kA/10kA 分断能力核验、纯铜磁脱扣线圈 vs. 铜包铝（CCA）、Type A vs. Type AC 漏电互感器、PA66 V-0 壳体铆接公差、6 项出货前破坏性拆解与脱扣校准台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/mcb-rccb-circuit-breakers-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm 钢质 DIN 导轨上的 2P RCCB 与 1P MCB 汇流排组合，以及右侧 1P 6kA 断路器内部 11 片灭弧室、纯铜线圈、铜编织软连接与双金属片剖视细节）
