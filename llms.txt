@@ -7,7 +7,7 @@ China Electric Sourcing Guide helps international B2B importers, electrical dist
 ## Core Positioning & Site Sections
 
 - **Location**: Yueqing, Wenzhou, Zhejiang, China
-- **Focus Categories**: Plastic MCB distribution boxes, outdoor ABS/PC waterproof enclosures, metal & die-cast aluminum enclosures, slotted/solid PVC cable trunking, IP68 waterproof cable glands, IEC 60309 (CEE) industrial plugs & sockets, DIN-rail terminal blocks, and miniature circuit breakers (MCBs) & RCCBs/RCBOs.
+- **Focus Categories**: Plastic MCB distribution boxes, outdoor ABS/PC waterproof enclosures, metal & die-cast aluminum enclosures, slotted/solid PVC cable trunking, IP68 waterproof cable glands, IEC 60309 (CEE) industrial plugs & sockets, DIN-rail terminal blocks, miniature circuit breakers (MCBs) & RCCBs/RCBOs, and AC contactors & thermal overload relays.
 - **Buyer-Side Model**: Strictly independent of factories; transparent factory quotes, on-site facility verification, sample consolidation, and AQL pre-shipment inspection (PSI) with timestamped photo and video reports.
 - **Homepage**: https://chinaelectricguide.com/
 - **All Field Guides by Category**: https://chinaelectricguide.com/guides/
@@ -33,6 +33,7 @@ China Electric Sourcing Guide helps international B2B importers, electrical dist
 - [Sourcing IP68 Waterproof Cable Glands in Yueqing, China: Nylon PA66 vs. Brass, Thread Standards & QC](https://chinaelectricguide.com/guides/ip68-waterproof-cable-glands/): Technical checklist for distinguishing virgin PA66 clamping claws from brittle recycled blends, matching EPDM vs. NBR seals to site conditions, and preventing M/PG/NPT thread mismatches.
 
 ### Electronics & Components
+- [Sourcing AC Contactors & Thermal Overload Relays in Yueqing, China: Silver Contacts, Coil Wire & QC](https://chinaelectricguide.com/guides/ac-contactors-thermal-overload-relays/): Buyer-side technical guide to verifying AgSnO2/AgCdO silver-alloy contacts, 100% oxygen-free copper magnet coils vs. CCA, silicon steel E-cores with dual copper shading rings, BMC/PA66 arc chambers, differential phase-loss thermal overload relays, and a 6-point pre-shipment teardown & bench pull-in QC checklist.
 - [Sourcing MCBs & RCCBs in Yueqing, China: Contact Alloys, Breaking Capacity (6kA/10kA) & QC](https://chinaelectricguide.com/guides/mcb-rccb-circuit-breakers/): Buyer-side technical guide to verifying AgSnO2/AgC silver-alloy contact pads, 9–13 plate copper-plated arc chutes, oxygen-free copper coils vs. CCA, genuine 6kA/10kA breaking platforms, Type A vs. Type AC RCCB toroids, and a 6-point pre-shipment teardown & bench-calibration checklist.
 - [Sourcing DIN-Rail Terminal Blocks in Yueqing, China: Clamp Metallurgy, PA66 Insulation & QC](https://chinaelectricguide.com/guides/din-rail-terminal-blocks/): Engineering guide to verifying tin-plated electrolytic copper conductor bars, hardened steel clamping yokes, virgin UL94 V-0 PA66 housings, screw vs. push-in mechanisms, and 10-pole jumper pitch alignment.
 

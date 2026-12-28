@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'ac-contactors-thermal-overload-relays',
+      title:
+        'Sourcing AC Contactors & Thermal Overload Relays in Yueqing, China: Silver Contacts, Coil Wire & QC',
+      pubDate: '2026-12-28',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Verify AgSnO2/AgCdO silver contacts, pure copper coils, silicon steel shading rings, BMC/PA66 arc chambers, and 85%–110% Us pull-in QC before shipment.',
+      image: 'assets/ac-contactors-overload-relays-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of a 3-pole DIN-rail AC contactor with plug-in thermal overload relay and internal cutaway showing pure copper coil, silicon steel E-core with shading rings, silver-alloy contacts, and steel arc splitter plates',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'mcb-rccb-circuit-breakers',
       title:
         'Sourcing MCBs & RCCBs in Yueqing, China: Contact Alloys, Breaking Capacity (6kA/10kA) & QC',

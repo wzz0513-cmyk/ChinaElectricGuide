@@ -4,6 +4,13 @@
 
 ---
 
+## v1.21 — 新增交流接触器与热过载继电器采购及品控指南页与专属配图 (2026-12-28)
+- **新增深度指南页**：发布 `/guides/ac-contactors-thermal-overload-relays/`（《Sourcing AC Contactors & Thermal Overload Relays in Yueqing, China: Silver Contacts, Coil Wire & QC》），涵盖 AgSnO2/AgCdO 银合金触点 vs. 镀银铜铆钉识别、100% 无氧铜电磁线圈 vs. 铜包铝（CCA）、硅钢片铁芯与铜短路环防 50/60Hz 嗡鸣颤动、BMC/PA66 V-0 灭弧室材质、热过载继电器断相保护与环境温度补偿、6 项出货前破坏性拆解与 85%–110% Us 吸合台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/ac-contactors-overload-relays-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm DIN 导轨上的 3 极交流接触器与直插式热过载继电器组合，以及右侧接触器内部纯铜线圈、硅钢 E 型铁芯短路环、银合金触点与钢质灭弧栅片剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 10 篇指南）、Guide 09（MCB/RCCB 指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 12 个正式 URL）
+
+---
+
 ## v1.20 — 优化首页首屏蒙版对比度、副标题层次、主次按钮与移动端适配 (2026-12-28)
 - **增强首屏背景蒙版对比度**：加深 Hero 区域左侧文字区与上下边缘的深海军蓝渐变遮罩（桌面端保留右侧工程师蓝图细节，移动端采用全幅均匀深色遮罩），确保前景白色标题与副标题在任意屏幕亮度下清晰易读
 - **优化主标题与业务副标题层次**：放大 `.hero-title-sub` 字号至 `clamp(1.0625rem, 1.8vw, 1.35rem)` 并提高对比度，精炼英文文案自然突出 `Yueqing, Wenzhou`、`electrical sourcing`、`on-site QC inspection`、`plastic distribution boxes`、`ABS waterproof enclosures`、`PVC cable trunking`，让访客在 3 秒内看清核心业务价值
