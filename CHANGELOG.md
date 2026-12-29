@@ -4,6 +4,13 @@
 
 ---
 
+## v1.22 — 新增塑壳断路器（MCCB）采购与品控指南页及专属配图 (2026-12-29)
+- **新增深度指南页**：发布 `/guides/mccb-molded-case-circuit-breakers/`（《Sourcing MCCBs (Molded Case Circuit Breakers) in Yueqing, China: Copper Busbars, Icu/Ics Ratings & QC》），涵盖 T2 电解纯铜导电排 vs. 黄铜/铜包钢识别、AgC/AgSnO2 主触点与 AgW 引弧触头材质、`Icu` 与 `Ics` 分断能力虚标拆解、热磁脱扣 vs. 电子式 LSI/LSIG 脱扣器差异、BMC 热固性壳体与相间隔板、6 项出货前破坏性拆解/微欧接触电阻/过载脱扣台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/mccb-circuit-breakers-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 3 极工业塑壳断路器外观、相间隔板及内部 T2 纯铜母排、银合金触点、12 片灭弧栅片与热磁脱扣机构剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 11 篇指南）、Guide 10（交流接触器指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 13 个正式 URL）
+
+---
+
 ## v1.21 — 新增交流接触器与热过载继电器采购及品控指南页与专属配图 (2026-12-28)
 - **新增深度指南页**：发布 `/guides/ac-contactors-thermal-overload-relays/`（《Sourcing AC Contactors & Thermal Overload Relays in Yueqing, China: Silver Contacts, Coil Wire & QC》），涵盖 AgSnO2/AgCdO 银合金触点 vs. 镀银铜铆钉识别、100% 无氧铜电磁线圈 vs. 铜包铝（CCA）、硅钢片铁芯与铜短路环防 50/60Hz 嗡鸣颤动、BMC/PA66 V-0 灭弧室材质、热过载继电器断相保护与环境温度补偿、6 项出货前破坏性拆解与 85%–110% Us 吸合台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/ac-contactors-overload-relays-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm DIN 导轨上的 3 极交流接触器与直插式热过载继电器组合，以及右侧接触器内部纯铜线圈、硅钢 E 型铁芯短路环、银合金触点与钢质灭弧栅片剖视细节）

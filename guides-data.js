@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'mccb-molded-case-circuit-breakers',
+      title:
+        'Sourcing MCCBs (Molded Case Circuit Breakers) in Yueqing, China: Copper Busbars, Icu/Ics Ratings & QC',
+      pubDate: '2026-12-29',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Verify T2 pure copper conductive bars, AgW/AgC silver contacts, genuine Icu/Ics arc chutes, BMC thermoset housings, and micro-ohm & trip calibration QC before shipment.',
+      image: 'assets/mccb-circuit-breakers-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of a 3-pole industrial Molded Case Circuit Breaker (MCCB) with interphase barriers and internal cutaway showing T2 pure copper conductive busbars, brazed silver-alloy contacts, steel de-ion arc chute plates, and thermal-magnetic trip mechanism',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'ac-contactors-thermal-overload-relays',
       title:
         'Sourcing AC Contactors & Thermal Overload Relays in Yueqing, China: Silver Contacts, Coil Wire & QC',
