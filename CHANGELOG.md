@@ -4,6 +4,13 @@
 
 ---
 
+## v1.23 — 新增浪涌保护器（SPD）采购与品控指南页及专属配图 (2026-12-30)
+- **新增深度指南页**：发布 `/guides/surge-protection-devices-spd/`（《Sourcing Surge Protection Devices (SPDs) in Yueqing, China: MOV Grades, Thermal Disconnectors & QC》），涵盖 34S/25S 氧化锌压敏电阻（MOV）芯片尺寸核验、120°C–145°C 低温合金热脱扣与弹簧灭弧隔板安全机制、N–PE 陶瓷气体放电管（GDT）与 3+1 拓扑选型、Type 1（10/350µs）vs. Type 2（8/20µs）及 1000V/1500V 光伏直流 SPD 虚标识别、全新 PA66 UL94 V-0 阻燃插拔模块壳体、6 项出货前破坏性拆解/U1mA 压敏电压漏电流/冲击台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/surge-protection-devices-spd-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm DIN 导轨上的 4 极 3+1 插拔式浪涌保护器与遥信端子外观，以及右侧模块内部 34S 方形 MOV 芯片、热脱扣弹簧灭弧隔板、陶瓷放电管与镀银紫铜插片剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 12 篇指南）、Guide 11（塑壳断路器 MCCB 指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 14 个正式 URL）
+
+---
+
 ## v1.22 — 新增塑壳断路器（MCCB）采购与品控指南页及专属配图 (2026-12-29)
 - **新增深度指南页**：发布 `/guides/mccb-molded-case-circuit-breakers/`（《Sourcing MCCBs (Molded Case Circuit Breakers) in Yueqing, China: Copper Busbars, Icu/Ics Ratings & QC》），涵盖 T2 电解纯铜导电排 vs. 黄铜/铜包钢识别、AgC/AgSnO2 主触点与 AgW 引弧触头材质、`Icu` 与 `Ics` 分断能力虚标拆解、热磁脱扣 vs. 电子式 LSI/LSIG 脱扣器差异、BMC 热固性壳体与相间隔板、6 项出货前破坏性拆解/微欧接触电阻/过载脱扣台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/mccb-circuit-breakers-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 3 极工业塑壳断路器外观、相间隔板及内部 T2 纯铜母排、银合金触点、12 片灭弧栅片与热磁脱扣机构剖视细节）

@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'surge-protection-devices-spd',
+      title:
+        'Sourcing Surge Protection Devices (SPDs) in Yueqing, China: MOV Grades, Thermal Disconnectors & QC',
+      pubDate: '2026-12-30',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Verify genuine 34S/25S MOV varistor chips, low-melting-point thermal disconnectors, Type 1+2 vs. Type 2 wave ratings, UL94 V-0 PA66 housings, and surge-test QC before shipment.',
+      image: 'assets/surge-protection-devices-spd-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of a 4-pole (3+1) DIN-rail modular Surge Protection Device (SPD) with plug-in cartridges and internal cutaway showing a 34S ZnO MOV varistor chip, spring-loaded thermal disconnector shutter, ceramic Gas Discharge Tube (GDT), and silver-plated T2 copper plug-in blades',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'mccb-molded-case-circuit-breakers',
       title:
         'Sourcing MCCBs (Molded Case Circuit Breakers) in Yueqing, China: Copper Busbars, Icu/Ics Ratings & QC',
