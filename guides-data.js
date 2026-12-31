@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'automatic-transfer-switches-ats',
+      title:
+        'Sourcing Automatic Transfer Switches (ATS) in Yueqing, China: PC vs. CB Class, Solenoid Coils & QC',
+      pubDate: '2026-12-31',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Distinguish true IEC 60947-6-1 PC-Class solenoid ATS from dual-MCB CB-Class units, verify silver contacts and coil duty ratings, and catch controller board defects before shipment.',
+      image: 'assets/automatic-transfer-switches-ats-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of a 4-pole dual-power Automatic Transfer Switch (ATS) with AUTO/MANUAL selector and internal cutaway showing T2 pure copper double-throw contact bridges, silver-alloy contact pads, steel de-ion arc chutes, dual copper solenoid coils with limit micro-switch and steel mechanical interlock, and isolated MOV-protected controller PCB',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'surge-protection-devices-spd',
       title:
         'Sourcing Surge Protection Devices (SPDs) in Yueqing, China: MOV Grades, Thermal Disconnectors & QC',

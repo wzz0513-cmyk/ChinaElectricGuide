@@ -4,6 +4,13 @@
 
 ---
 
+## v1.24 — 新增双电源自动转换开关（ATS）采购与品控指南页及专属配图 (2026-12-31)
+- **新增深度指南页**：发布 `/guides/automatic-transfer-switches-ats/`（《Sourcing Automatic Transfer Switches (ATS) in Yueqing, China: PC vs. CB Class, Solenoid Coils & QC》），涵盖 `IEC 60947-6-1` 一体式电磁励磁 `PC-Class` vs. 双断路器电机驱动 `CB-Class` 结构拆解、T2 纯铜接线排与 AgSnO2/AgW 银合金触点核验、100% 纯铜脉冲电磁线圈与微动行程开关断电保护（防线圈烧毁）、`AC-33B` vs. `AC-31B` 使用类别与导轨式 63A 虚标 100A/125A 陷阱、宽电压开关电源 + MOV 防浪涌控制器 PCB（防欠压颤动与假干接点）、4P 中性线隔离与手动/自动安全联锁、6 项出货前拆解/20 次吸合耐久/调压器欠过压脱扣与工频耐压抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/automatic-transfer-switches-ats-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 4 极工业级 PC 类双电源自动转换开关外观与顶部控制端子，以及右侧内部 T2 纯铜双投触桥、银合金触点、钢质灭弧栅片、双纯铜电磁铁线圈配行程微动开关与钢质机械联锁、带 MOV 压敏电阻的控制电路板剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 13 篇指南）、Guide 12（浪涌保护器 SPD 指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 15 个正式 URL）
+
+---
+
 ## v1.23 — 新增浪涌保护器（SPD）采购与品控指南页及专属配图 (2026-12-30)
 - **新增深度指南页**：发布 `/guides/surge-protection-devices-spd/`（《Sourcing Surge Protection Devices (SPDs) in Yueqing, China: MOV Grades, Thermal Disconnectors & QC》），涵盖 34S/25S 氧化锌压敏电阻（MOV）芯片尺寸核验、120°C–145°C 低温合金热脱扣与弹簧灭弧隔板安全机制、N–PE 陶瓷气体放电管（GDT）与 3+1 拓扑选型、Type 1（10/350µs）vs. Type 2（8/20µs）及 1000V/1500V 光伏直流 SPD 虚标识别、全新 PA66 UL94 V-0 阻燃插拔模块壳体、6 项出货前破坏性拆解/U1mA 压敏电压漏电流/冲击台抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/surge-protection-devices-spd-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 35mm DIN 导轨上的 4 极 3+1 插拔式浪涌保护器与遥信端子外观，以及右侧模块内部 34S 方形 MOV 芯片、热脱扣弹簧灭弧隔板、陶瓷放电管与镀银紫铜插片剖视细节）
