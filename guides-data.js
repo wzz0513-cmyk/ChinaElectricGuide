@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'pushbutton-switches-pilot-lights',
+      title:
+        'Sourcing 22mm Pushbutton Switches, E-Stops & LED Pilot Lights in Yueqing, China: Contact Blocks, Anti-Ghosting & QC',
+      pubDate: '2027-01-01',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Verify AgNi self-cleaning contact blocks, positive-opening IEC 60947-5-5 E-stops, anti-ghosting X2-capacitor LED pilot lights, and IP65 bezel seals before shipment.',
+      image: 'assets/pushbutton-switches-pilot-lights-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of 22mm XB2 emergency-stop pushbutton switch with NO/NC contact blocks and AD16-22DS green LED pilot light beside internal cutaway showing EPDM and silicone seals, rigid positive-opening plunger, AgNi silver-alloy contacts, brass terminals, and anti-ghosting X2 safety capacitor PCB',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'automatic-transfer-switches-ats',
       title:
         'Sourcing Automatic Transfer Switches (ATS) in Yueqing, China: PC vs. CB Class, Solenoid Coils & QC',

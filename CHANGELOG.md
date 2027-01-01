@@ -4,6 +4,13 @@
 
 ---
 
+## v1.25 — 新增 22mm 工业按钮开关、急停开关与 LED 指示灯采购及品控指南页与专属配图 (2027-01-01)
+- **新增深度指南页**：发布 `/guides/pushbutton-switches-pilot-lights/`（《Sourcing 22mm Pushbutton Switches, E-Stops & LED Pilot Lights in Yueqing, China: Contact Blocks, Anti-Ghosting & QC》），涵盖 `IEC 60947-5-1` 锌合金金属基座 `XB2` vs. 模块化工程塑料 `LAY5` / 卡扣式 `LA38` 结构与成本拆解、AgNi 银镍合金自清洁滑动触点对 `24V DC` PLC 微电流干电路防丢信号与 `AC-15` 接触器线圈抗浪涌粘连的双重作用、`IEC 60947-5-5` 急停开关强制断开（Direct Opening Action `→`）与防掌击底座脱落隐患、`AD16-22DS` 信号指示灯防感应电压微亮（`≤45V AC` 零鬼影）与 `X2` 安规聚丙烯电容降压电路、面板 `IP65` 硅胶轴套与 EPDM 垫圈核验、6 项出货前称重拆解/掌击测试/调压器鬼影与毫欧接触电阻抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/pushbutton-switches-pilot-lights-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 22mm `XB2` 蘑菇头急停开关配 `NO/NC` 触点模块与 `AD16-22DS` 绿色 LED 指示灯外观，以及右侧内部 EPDM/硅胶防水密封、刚性强制断开推杆、AgNi 银合金铆接触点、黄铜压线端子与含 `X2` 安规电容防鬼影电路板的等距剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 14 篇指南）、Guide 13（双电源自动转换开关 ATS 指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 16 个正式 URL）
+
+---
+
 ## v1.24 — 新增双电源自动转换开关（ATS）采购与品控指南页及专属配图 (2026-12-31)
 - **新增深度指南页**：发布 `/guides/automatic-transfer-switches-ats/`（《Sourcing Automatic Transfer Switches (ATS) in Yueqing, China: PC vs. CB Class, Solenoid Coils & QC》），涵盖 `IEC 60947-6-1` 一体式电磁励磁 `PC-Class` vs. 双断路器电机驱动 `CB-Class` 结构拆解、T2 纯铜接线排与 AgSnO2/AgW 银合金触点核验、100% 纯铜脉冲电磁线圈与微动行程开关断电保护（防线圈烧毁）、`AC-33B` vs. `AC-31B` 使用类别与导轨式 63A 虚标 100A/125A 陷阱、宽电压开关电源 + MOV 防浪涌控制器 PCB（防欠压颤动与假干接点）、4P 中性线隔离与手动/自动安全联锁、6 项出货前拆解/20 次吸合耐久/调压器欠过压脱扣与工频耐压抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/automatic-transfer-switches-ats-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 4 极工业级 PC 类双电源自动转换开关外观与顶部控制端子，以及右侧内部 T2 纯铜双投触桥、银合金触点、钢质灭弧栅片、双纯铜电磁铁线圈配行程微动开关与钢质机械联锁、带 MOV 压敏电阻的控制电路板剖视细节）
