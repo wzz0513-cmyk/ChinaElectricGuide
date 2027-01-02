@@ -34,6 +34,20 @@
 
   const GUIDES = [
     {
+      slug: 'isolator-rotary-cam-switches',
+      title:
+        'Sourcing Isolator & Rotary Cam Switches in Yueqing, China: AC-23A Ratings, Contact Alloys & QC',
+      pubDate: '2027-01-02',
+      category: 'Electronics & Components',
+      views: 0,
+      summary:
+        'Verify IEC 60947-3 AC-23A motor-load switching capacity, AgNi/AgSnO2 contacts, UL94 V-0 arc chambers, and padlockable IP65 door-interlock shafts before shipment.',
+      image: 'assets/isolator-rotary-cam-switches-guide.jpg',
+      imageAlt:
+        'Isometric technical illustration of an IP65 padlockable enclosed rotary load-break isolator switch and an LW26 multi-stage rotary cam changeover switch beside internal cutaways showing EPDM shaft O-ring, quick-make/quick-break snap spring, PA66 arc chamber, POM cam disks, T2 copper double-break bridges, AgNi silver-alloy contacts, and copper jumper bars',
+      readTime: '6 Min Read',
+    },
+    {
       slug: 'pushbutton-switches-pilot-lights',
       title:
         'Sourcing 22mm Pushbutton Switches, E-Stops & LED Pilot Lights in Yueqing, China: Contact Blocks, Anti-Ghosting & QC',

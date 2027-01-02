@@ -4,6 +4,13 @@
 
 ---
 
+## v1.26 — 新增隔离开关与旋转凸轮转换开关采购及品控指南页与专属配图 (2027-01-02)
+- **新增深度指南页**：发布 `/guides/isolator-rotary-cam-switches/`（《Sourcing Isolator & Rotary Cam Switches in Yueqing, China: AC-23A Ratings, Contact Alloys & QC》），涵盖 `IEC 60947-3` 导轨式/箱装挂锁旋转隔离开关与 `LW26/HZ5` 多档凸轮转换开关结构与成本拆解、`AC-21A` 阻性虚标 vs. `AC-23A` 电机堵转分断降容陷阱及 `DC-PV2` 光伏直流灭弧差异、双断点 `AgNi/AgSnO2` 银合金铆接触点与 `T2` 纯铜跳线桥发热隐患、POM 耐磨凸轮定位机构、门联锁钢芯连杆与户外 `IP65` 旋转轴 O 型圈防水核验、6 项出货前称重拆解/`UL94 V-0` 灼热阻燃/200 次分合与毫欧接触电阻抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
+- **新增定制工业配图**：生成并引入 `assets/isolator-rotary-cam-switches-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 `IP65` 红黄挂锁箱装旋转隔离开关与 `LW26` 多节蓝色凸轮转换开关外观，以及右侧内部钢芯传动轴配 EPDM O 型圈、速动储能弹簧、PA66 阻燃灭弧室、POM 凸轮片、`T2` 纯铜双断点触桥、AgNi 银合金铆接触点与纯铜短接排的等距剖视细节）
+- **首页入口、目录页与全站 SEO/GEO 同步**：同步更新 `guides-data.js`、首页 `02 / Field Guides` 精选卡片、`/guides/` 分类目录页（共 15 篇指南）、Guide 14（22mm 按钮与指示灯指南）底部双向互链、`llms.txt` 及 `sitemap.xml`（扩展至 17 个正式 URL）
+
+---
+
 ## v1.25 — 新增 22mm 工业按钮开关、急停开关与 LED 指示灯采购及品控指南页与专属配图 (2027-01-01)
 - **新增深度指南页**：发布 `/guides/pushbutton-switches-pilot-lights/`（《Sourcing 22mm Pushbutton Switches, E-Stops & LED Pilot Lights in Yueqing, China: Contact Blocks, Anti-Ghosting & QC》），涵盖 `IEC 60947-5-1` 锌合金金属基座 `XB2` vs. 模块化工程塑料 `LAY5` / 卡扣式 `LA38` 结构与成本拆解、AgNi 银镍合金自清洁滑动触点对 `24V DC` PLC 微电流干电路防丢信号与 `AC-15` 接触器线圈抗浪涌粘连的双重作用、`IEC 60947-5-5` 急停开关强制断开（Direct Opening Action `→`）与防掌击底座脱落隐患、`AD16-22DS` 信号指示灯防感应电压微亮（`≤45V AC` 零鬼影）与 `X2` 安规聚丙烯电容降压电路、面板 `IP65` 硅胶轴套与 EPDM 垫圈核验、6 项出货前称重拆解/掌击测试/调压器鬼影与毫欧接触电阻抽检清单、7 项 RFQ 询价要素及直连自有 Cloudflare Worker 的询盘表单
 - **新增定制工业配图**：生成并引入 `assets/pushbutton-switches-pilot-lights-guide.jpg`（延续复古羊皮纸网格 + 深蓝画框系列风格，展现 22mm `XB2` 蘑菇头急停开关配 `NO/NC` 触点模块与 `AD16-22DS` 绿色 LED 指示灯外观，以及右侧内部 EPDM/硅胶防水密封、刚性强制断开推杆、AgNi 银合金铆接触点、黄铜压线端子与含 `X2` 安规电容防鬼影电路板的等距剖视细节）
